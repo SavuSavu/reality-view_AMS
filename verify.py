@@ -2,7 +2,9 @@ import json, numpy as np, trimesh as tm
 from shapely.geometry import shape, Point
 
 scene = tm.load_scene("tile.glb")
-road = tm.load_scene("collision.glb")
+road = tm.load_scene("collision.glb", process=False)
+for m in road.geometry.values():
+    assert (m.area_faces > 1e-8).all() and (m.face_normals[:, 1] > 0.99).all()
 for model in [scene, road]:
     for m in model.geometry.values():
         assert np.isfinite(m.vertices).all() and len(m.faces) > 0

@@ -24,14 +24,17 @@ def get(url, path, **params):
         )
         r = s.get(url, params=params, timeout=60)
         r.raise_for_status()
-        if p.suffix == '.jpg':
+        if p.suffix == ".jpg":
             with Image.open(BytesIO(r.content)) as im:
-                if im.format != 'JPEG' or im.size != (params['width'], params['height']):
-                    raise ValueError('Unexpected WMS image')
+                if im.format != "JPEG" or im.size != (
+                    params["width"],
+                    params["height"],
+                ):
+                    raise ValueError("Unexpected WMS image")
                 im.load()
         else:
             r.json()
-        tmp = p.with_suffix('.part')
+        tmp = p.with_suffix(".part")
         tmp.write_bytes(r.content)
         tmp.replace(p)
     return p

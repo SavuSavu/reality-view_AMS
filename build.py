@@ -7,6 +7,7 @@ from PIL import Image, ImageEnhance
 from shapely.geometry import shape, Point
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
+import shapely
 
 D = json.load(open("tile.json"))
 S = D["size"]
@@ -197,9 +198,21 @@ if __name__ == "__main__":
         pole(x, y, 5, 0.075, [65, 70, 69, 255])
         ball(x, y, 5, [0.28, 0.28, 0.16], [229, 225, 199, 255])
     roads = unary_union([shape(g) for k, g in D["wegdeel"] if k == site["road_class"]])
+    # Remove sub-millimetre overlay slivers before float32 GLB serialization.
+    roads = shapely.set_precision(roads, 0.001).simplify(0.003)
     Path("roads.geojson").write_text(json.dumps(roads.__geo_interface__))
-    for p in parts(roads):
-        flat("RoadCollision", p, 0.008, color=[95, 92, 82, 255])
+    triangles = shapely.get_parts(shapely.constrained_delaunay_triangles(roads))
+    coords = (
+        shapely.get_coordinates(shapely.orient_polygons(triangles))
+        .reshape(-1, 4, 2)[:, :3]
+        .reshape(-1, 2)
+    )
+    mesh(
+        "RoadCollision",
+        np.column_stack([coords, np.full(len(coords), 0.008)]),
+        np.arange(len(coords)).reshape(-1, 3),
+        color=[95, 92, 82, 255],
+    )
     angle = math.radians(site["bearing"])
     co, si = math.cos(angle), math.sin(angle)
     for k, g in D["wegdeel"]:
