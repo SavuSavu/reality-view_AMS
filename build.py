@@ -327,6 +327,12 @@ if __name__ == "__main__":
     )
     for name, ms in groups.items():
         m = tm.util.concatenate(ms)
+        # Concatenation can drop the PIL source format and inflate JPEGs to PNG.
+        if (
+            m.visual.kind == "texture"
+            and m.visual.material.baseColorTexture.mode == "RGB"
+        ):
+            m.visual.material.baseColorTexture.format = "JPEG"
         m.apply_transform(tm.transformations.rotation_matrix(-math.pi / 2, [1, 0, 0]))
         print(name, len(m.faces))
         if name == "RoadCollision":
