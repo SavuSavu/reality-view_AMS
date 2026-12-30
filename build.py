@@ -234,9 +234,10 @@ if __name__ == "__main__":
                 entrance = float(
                     np.median(
                         [
-                            field.at(*facades[wall_key(a, b)]["camera"][:2])
+                            field.at(*record.get('projectionReference', record['camera'])[:2])
                             for a, b in zip(ring, ring[1:])
                             if wall_key(a, b) in facades
+                            for record in [facades[wall_key(a, b)]]
                         ]
                     )
                 )
