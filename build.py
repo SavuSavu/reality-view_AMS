@@ -16,6 +16,10 @@ scene = tm.Scene()
 groups = {}
 
 
+def wall_key(a, b):
+    return ",".join(f"{v:.3f}" for v in (*a, *b))
+
+
 def photo(name, url):
     p = Path("cache") / (name + ".jpg")
     p.parent.mkdir(exist_ok=True)
@@ -131,6 +135,19 @@ if __name__ == "__main__":
         ]
     }
     s = S / 2
+    facades = (
+        json.loads(Path("facades.json").read_text())
+        if Path("facades.json").exists()
+        else {}
+    )
+    if facades:
+        mat["Facades"] = tm.visual.material.PBRMaterial(
+            name="Facades",
+            baseColorTexture=Image.open("facades.jpg"),
+            roughnessFactor=1,
+            metallicFactor=0,
+            doubleSided=True,
+        )
     quad("Ground", [[-s, -s, 0], [s, -s, 0], [s, s, 0], [-s, s, 0]])
     rng = np.random.default_rng(42)
     if not Path("grass.jpg").exists():
@@ -160,14 +177,43 @@ if __name__ == "__main__":
             hero = p.contains(Point(*site["landmark"]))
             h = 7 if hero else (3 if p.area < 32 else random.choice([5.7, 6.6, 8.5]))
             ring = list(p.exterior.coords)
+            heights = [
+                facades[wall_key(a, b)]["height"]
+                for a, b in zip(ring, ring[1:])
+                if wall_key(a, b) in facades
+            ]
+            if heights:
+                h = float(np.median(heights))
             cx, cy = p.representative_point().coords[0]
             for a, b in zip(ring, ring[1:]):
                 length = math.dist(a, b)
-                quad(
-                    "Brick",
-                    [(*a, 0), (*b, 0), (*b, h), (*a, h)],
-                    max(1, round(length / 9)),
-                )
+                vertices = [(*a, 0), (*b, 0), (*b, h), (*a, h)]
+                rec = facades.get(wall_key(a, b))
+                if rec:
+                    x, y, w, t = rec["rect"]
+                    uv = (
+                        np.array(
+                            [[x, y + t], [x + w, y + t], [x + w, y], [x, y]], float
+                        )
+                        / mat["Facades"].baseColorTexture.size
+                    )
+                    uv[:, 1] = 1 - uv[:, 1]
+                    mesh("Facades", vertices, [[0, 1, 2], [0, 2, 3]], uv)
+                elif hero:
+                    quad("Brick", vertices, max(1, round(length / 9)))
+                else:
+                    quad(
+                        "Details",
+                        vertices,
+                        color=random.Random(str(p.centroid)).choice(
+                            [
+                                [151, 92, 68, 255],
+                                [139, 83, 60, 255],
+                                [176, 154, 124, 255],
+                                [186, 174, 156, 255],
+                            ]
+                        ),
+                    )
                 if hero:
                     mesh(
                         "Details",

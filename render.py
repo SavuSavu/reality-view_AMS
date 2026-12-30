@@ -18,6 +18,7 @@ bpy.ops.object.camera_add()
 c = s.camera = bpy.context.object
 c.data.lens = 23
 for name, pos, target in [
+    ("canal", (166, 92, 1.65), (184, 84, 2.4)),
     ("street", (-2, -3, 1.7), (-1, 10, 3)),
     ("overview", (170, -290, 310), (0, 0, 0)),
 ]:

@@ -15,7 +15,7 @@ fetch.py is the Amsterdam/PDOK adapter. tile.json uses local [east,north] metres
 
 ## What the pictures support
 
-The May 2016 8000 px panorama supplied the manually rectified brick wall. A nearby October 2025 4000 px frame supplied the path patch. The index contains 2,883 camera records, 273 from 2025. Only two images were sampled. These are historical surveys. The wall repeats, building heights and roof shapes are estimates, trees are simplified, and the aerial base includes baked shadows and boats. No depth reconstruction, live feed or on-device FPS test yet.
+The May 2016 8000 px panorama supplied the manually rectified brick wall. A nearby October 2025 4000 px frame supplied the path patch. The index contains 2,883 camera records, 273 from 2025. The first build sampled two images; V2 adds the canal atlas below. These are historical surveys. V1 used one repeated wall. Building heights and roof shapes are estimates, trees are simplified, and the aerial base includes baked shadows and boats. No depth reconstruction, live feed or on-device FPS test yet.
 
 ### Research direction
 
@@ -24,3 +24,11 @@ The May 2016 8000 px panorama supplied the manually rectified brick wall. A near
 ### Sources
 
 Gemeente Amsterdam [panorama API](https://api.data.amsterdam.nl/panorama/panoramas/) (seed.json and tile.json retain image links), Kadaster/PDOK [BGT](https://api.pdok.nl/kadaster/bgt/ogc/v1/collections) clipped to tile with ended registrations removed, [PDOK aerial WMS](https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities) 2025_orthoHR at 2048². Retain attribution. Verify imagery redistribution and commercial game rights with providers before publication. Raw street photographs excluded.
+
+## V2 • Street reconstruction
+
+![Canal-side street](canal.png)
+
+`python facades.py` optionally regenerates the atlas from 2025 360geo imagery (network or cache required). `site.json` defines the street corridor and a manual selection of wall endpoint keys with estimated eave heights in metres. View cache/review.jpg and cache/keys.json after running without accepted entries in a fresh directory. Candidate selection checks front-facing angles, distance and line of sight against footprints; each accepted wall uses one camera, no blending. Camera height is estimated, north is approximated by grid north. Shadows, planters and parked objects can be baked into the image. Unselected walls use flat materials except the original landmark. Atlas capacity is 25 wall patches. `python -m unittest` checks yaw, azimuth and vertical convention.
+
+Panoramas © [Gemeente Amsterdam, Kernregistratie Panoramabeelden](https://data.overheid.nl/dataset/jtwywakh0dstkg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped, reprojected, resized and packed into textures. Retain this notice when distributing. [Amsterdam documents north-facing normalization](https://amsterdam.github.io/projects/open-panorama/). Other providers may need different yaw and eye heights.

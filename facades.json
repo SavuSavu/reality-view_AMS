@@ -1,0 +1,274 @@
+{
+  "159.358,104.861,163.487,100.841": {
+    "rect": [
+      12,
+      12,
+      384,
+      384
+    ],
+    "height": 3.2,
+    "camera": [
+      161.049,
+      98.583,
+      0.0,
+      "2025-10-01T13:09:18Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00098/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "207.935,59.629,211.785,54.912": {
+    "rect": [
+      420,
+      12,
+      384,
+      384
+    ],
+    "height": 5.9,
+    "camera": [
+      205.784,
+      51.466,
+      0.0,
+      "2025-10-01T13:09:08Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00085/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "149.118,116.660,153.813,112.626": {
+    "rect": [
+      828,
+      12,
+      384,
+      384
+    ],
+    "height": 6,
+    "camera": [
+      147.148,
+      112.965,
+      0.0,
+      "2025-10-01T13:09:21Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00102/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "204.012,64.437,207.935,59.629": {
+    "rect": [
+      1236,
+      12,
+      384,
+      384
+    ],
+    "height": 6,
+    "camera": [
+      199.301,
+      59.091,
+      0.0,
+      "2025-10-01T13:09:09Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00087/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "227.817,40.061,221.178,35.680": {
+    "rect": [
+      1644,
+      12,
+      384,
+      384
+    ],
+    "height": 4.1,
+    "camera": [
+      211.887,
+      43.549,
+      0.0,
+      "2025-10-01T13:09:07Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00083/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "222.817,48.071,226.098,42.930": {
+    "rect": [
+      12,
+      420,
+      384,
+      384
+    ],
+    "height": 3.2,
+    "camera": [
+      214.763,
+      39.457,
+      0.0,
+      "2025-10-01T13:09:06Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00082/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "153.813,112.626,158.507,108.591": {
+    "rect": [
+      420,
+      420,
+      384,
+      384
+    ],
+    "height": 5.9,
+    "camera": [
+      154.028,
+      105.699,
+      0.0,
+      "2025-10-01T13:09:19Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00100/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "195.428,69.621,199.477,65.131": {
+    "rect": [
+      828,
+      420,
+      384,
+      384
+    ],
+    "height": 4,
+    "camera": [
+      195.965,
+      62.811,
+      0.0,
+      "2025-10-01T13:09:10Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00088/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "211.785,54.912,215.771,50.027": {
+    "rect": [
+      1236,
+      420,
+      384,
+      384
+    ],
+    "height": 6,
+    "camera": [
+      208.92,
+      47.574,
+      0.0,
+      "2025-10-01T13:09:07Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00084/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "172.438,92.611,179.898,85.640": {
+    "rect": [
+      1644,
+      420,
+      384,
+      384
+    ],
+    "height": 3.4,
+    "camera": [
+      175.054,
+      84.305,
+      0.0,
+      "2025-10-01T13:09:15Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00094/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "179.898,85.640,184.777,90.760": {
+    "rect": [
+      12,
+      828,
+      384,
+      384
+    ],
+    "height": 3.3,
+    "camera": [
+      185.663,
+      73.7,
+      0.0,
+      "2025-10-01T13:09:12Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00091/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "191.467,84.270,186.158,79.700": {
+    "rect": [
+      420,
+      828,
+      384,
+      384
+    ],
+    "height": 4,
+    "camera": [
+      175.054,
+      84.305,
+      0.0,
+      "2025-10-01T13:09:15Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00094/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "186.158,79.700,191.938,72.650": {
+    "rect": [
+      828,
+      828,
+      384,
+      384
+    ],
+    "height": 3.65,
+    "camera": [
+      185.663,
+      73.7,
+      0.0,
+      "2025-10-01T13:09:12Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00091/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "242.372,11.495,244.297,7.962": {
+    "rect": [
+      1236,
+      828,
+      384,
+      384
+    ],
+    "height": 5.7,
+    "camera": [
+      234.118,
+      10.289,
+      0.0,
+      "2025-10-01T13:09:01Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00075/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "239.953,15.908,241.880,12.375": {
+    "rect": [
+      1644,
+      828,
+      384,
+      384
+    ],
+    "height": 5.7,
+    "camera": [
+      236.833,
+      6.098,
+      0.0,
+      "2025-10-01T13:09:00Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00074/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "143.978,121.941,147.438,118.250": {
+    "rect": [
+      12,
+      1236,
+      384,
+      384
+    ],
+    "height": 3.8,
+    "camera": [
+      143.613,
+      116.499,
+      0.0,
+      "2025-10-01T13:09:22Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00103/equirectangular/panorama_4000.jpg"
+    ]
+  },
+  "165.158,100.410,172.317,93.371": {
+    "rect": [
+      420,
+      1236,
+      384,
+      384
+    ],
+    "height": 3.8,
+    "camera": [
+      164.535,
+      94.999,
+      0.0,
+      "2025-10-01T13:09:17Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00097/equirectangular/panorama_4000.jpg"
+    ]
+  }
+}
