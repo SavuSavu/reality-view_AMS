@@ -1,10 +1,35 @@
 import unittest
+import json
+from pathlib import Path
 import numpy as np
 from PIL import Image
 from atlas import blend, select, key, site
 
 
 class AtlasTest(unittest.TestCase):
+    def test_two_view_disagreement(self):
+        # Without a third vote the reference can retain a foreground object.
+        wall = Image.new("RGB", (32, 32), (60,) * 3)
+        blocked = wall.copy()
+        blocked.paste((245,) * 3, (8, 8, 24, 24))
+        for primary, other in [(wall, blocked), (blocked, wall)]:
+            result = blend([primary, other])
+            np.testing.assert_allclose(
+                result.getpixel((16, 16)), primary.getpixel((16, 16)), atol=1
+            )
+
+    def test_atlas_references(self):
+        records = json.loads(Path("facades.json").read_bytes())
+        reviewed = json.loads(Path("reviewed.json").read_bytes())
+        for tag, record in reviewed.items():
+            self.assertEqual(records[tag], record)
+        candidates = {key(a, b): cs for a, b, _, cs in select()}
+        for tag in records.keys() - reviewed.keys():
+            record = records[tag]
+            self.assertIn(record["projectionReference"], candidates[tag])
+            self.assertEqual(record["camera"], record["sources"][0])
+            self.assertGreaterEqual(len({c[4] for c in record["sources"]}), 2)
+
     def test_outlier(self):
         crops = [Image.new("RGB", (16, 16), (x,) * 3) for x in (245, 61, 60)]
         self.assertLess(np.array(blend(crops)).max(), 65)
