@@ -26,5 +26,7 @@ for name, pos, target in [
     c.rotation_euler = (
         (mathutils.Vector(target) - c.location).to_track_quat("-Z", "Y").to_euler()
     )
-    s.render.filepath = os.path.abspath(name + ".png")
+    os.makedirs("cache", exist_ok=True)
+    s.render.filepath = os.path.abspath("cache/" + name + ".png")
     bpy.ops.render.render(write_still=True)
+    os.replace(s.render.filepath, name + ".png")

@@ -183,7 +183,9 @@ if __name__ == "__main__":
                 if wall_key(a, b) in facades
             ]
             if heights:
-                h = float(np.median(heights))
+                if len(set(heights)) != 1:
+                    raise ValueError("Set one common projection height per footprint")
+                h = heights[0]
             cx, cy = p.representative_point().coords[0]
             for a, b in zip(ring, ring[1:]):
                 length = math.dist(a, b)
