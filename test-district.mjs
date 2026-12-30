@@ -49,16 +49,28 @@ const bridges = (
 ).scene;
 bridges.updateMatrixWorld();
 const up = new Vector3(0, 1, 0);
+const crossings = [475, 800].map((x) => ({
+  x,
+  lowest: Infinity,
+  lanes: new Set(),
+}));
 let lowest = Infinity,
   hits = 0;
 for (let s = 0; s < sim.length; s += 0.5)
-  for (const offset of [-sim.limit, 0, sim.limit]) {
+  for (const offset of [-1.35, -sim.limit, 0, sim.limit, 1.35]) {
     ray.set(sim.sample(s, offset).pos, up);
     const hit = ray.intersectObject(bridges)[0];
     if (hit) {
+      const crossing = crossings.find((c) => Math.abs(c.x - hit.point.x) < 30);
+      assert.ok(crossing);
+      crossing.lanes.add(offset);
+      crossing.lowest = Math.min(crossing.lowest, hit.distance);
       hits++;
       lowest = Math.min(lowest, hit.distance);
     }
   }
 console.log("Overhead hits, minimum modeled underside clearance", hits, lowest);
-assert.ok(hits > 200 && lowest > 2.3);
+for (const c of crossings) {
+  assert.equal(c.lanes.size, 5);
+  assert.ok(c.lowest > 2.75, `Low clearance at ${c.x}: ${c.lowest}`);
+}
