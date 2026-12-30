@@ -25,14 +25,26 @@ try {
     if (!p.startsWith(process.cwd() + "/")) return route.abort();
     return route.fulfill({ path: p });
   });
+  const compat = process.argv.includes("--compat");
   await page.goto(
     "http://game.test/?bench" +
+      (compat ? "&compat" : "") +
       (process.argv.includes("--full") ? "&full" : ""),
   );
   await page.waitForFunction(() =>
     document.querySelector("#stats").textContent.includes("p95"),
   );
   console.log(await page.locator("#stats").innerText());
+  if (compat) {
+    await page.evaluate(() => {
+      const canvas = document.querySelector("canvas");
+      const { data } = canvas
+        .getContext("2d")
+        .getImageData(0, 0, canvas.width, canvas.height);
+      const colors = new Set(new Uint32Array(data.buffer));
+      if (colors.size < 100) throw Error("Missing rendered scene");
+    });
+  }
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 740 });
     await page.evaluate(() => {

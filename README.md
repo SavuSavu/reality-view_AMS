@@ -88,3 +88,18 @@ Each new source and the finished blend must show sustained vertical edges in at 
 For geometry checks after rebuilding run `python check_route.py`, `python check_deck.py` and `python levels.py`. The full projected centerline follows ground-level local road data. Additional level-1 road polygons overlap the route in plan; BGT levels are ordinal, not elevations. `/?full&bench&canal` starts the benchmark 1,350 m into the district drive to measure the central tile.
 
 Run `python bridges.py` after `route.py` to regenerate the two overhead crossings. The bridge meshes approximate a 0.7 m thick horizontal slab at the median AHN DSM height of each raised road near this course. They are clipped to 65 m from the route, without detailed supports or adjoining highway approaches. `node test-district.mjs` measures the underside against the player path. These are game clearances only.
+
+### Android emulator playback and results
+
+If Chrome shows the controls over an empty background, open `/?full&compat`. This renders WebGL into an offscreen target and copies each frame to a 2D canvas. GPU readback can stall rendering, so this is opt-in. Run `node test-portrait.mjs --full --compat` to check scene pixels, controls and reset in desktop Chromium.
+
+On 2026-12-30 the T3 Pixel 7 emulator (Android 15, Chrome) showed a blank world with direct WebGL. Only visible compatibility-mode runs are reported below. Use `/?full&compat&bench` at the start and append `&canal` for the 1,350 m point. Each result covers one automatic acceleration sample of at least six wall-clock seconds after 11 warm-up frames. Landscape used a fullscreen wrapper with orientation locked and a viewport-sized iframe. Portrait used an ordinary Chrome tab.
+
+| View | Buffer | Location | Frames | FPS | p95 interval |
+|---|---|---|---:|---:|---:|
+| Portrait | 412 × 783 | Start | 34 | 5.7 | 317 ms |
+| Portrait | 412 × 783 | Canal | 31 | 5.0 | 383 ms |
+| Landscape | 863 × 412 | Start | 31 | 5.1 | 350 ms |
+| Landscape | 863 × 412 | Canal | 29 | 4.7 | 333 ms |
+
+At these rates the simulation's 100 ms per-frame cap slows driving relative to real time. These short samples do not establish a meaningful orientation advantage or predict physical phone performance. In portrait with automatic throttle off, holding Go started the timer and accelerated the car. Reset returned the timer to zero.

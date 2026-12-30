@@ -84,6 +84,8 @@ export function district(scene) {
                 group.traverse((o) => {
                   if (!o.isMesh) return;
                   const old = o.material;
+                  if (!old.map && !o.geometry.attributes.normal)
+                    o.geometry.computeVertexNormals();
                   o.material = old.map
                     ? new MeshBasicMaterial({ map: old.map })
                     : new MeshLambertMaterial({

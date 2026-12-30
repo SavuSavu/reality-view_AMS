@@ -16,7 +16,19 @@ async function start() {
     antialias: !mobile && !query.has("full"),
     powerPreference: "high-performance",
   });
-  document.body.prepend(renderer.domElement);
+  // Some Android emulators render WebGL correctly but present a blank canvas.
+  // Read back only on request, since this forces GPU synchronization.
+  const compat = query.has("compat");
+  const target = compat ? new T.WebGLRenderTarget(1, 1) : null;
+  let pixels, frameImage, display;
+  if (compat) {
+    target.texture.colorSpace = T.SRGBColorSpace;
+    display = document
+      .createElement("canvas")
+      .getContext("2d", { willReadFrequently: true });
+    display.canvas.style.transform = "scaleY(-1)";
+  }
+  document.body.prepend(compat ? display.canvas : renderer.domElement);
 
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(73, 1, 0.08, 480);
@@ -26,6 +38,17 @@ async function start() {
     camera.fov = camera.aspect < 0.8 ? 92 : 73;
     camera.updateProjectionMatrix();
     renderer.setSize(innerWidth, innerHeight);
+    if (compat) {
+      const { width, height } = renderer.domElement;
+      target.setSize(width, height);
+      display.canvas.width = width;
+      display.canvas.height = height;
+      display.canvas.style.width = innerWidth + "px";
+      display.canvas.style.height = innerHeight + "px";
+      frameImage = display.createImageData(width, height);
+      pixels = new Uint8Array(frameImage.data.buffer);
+      renderer.setRenderTarget(target);
+    }
   }
   resize();
   addEventListener("resize", resize);
@@ -78,6 +101,7 @@ async function start() {
     const link = document.createElement("a");
     link.textContent = full ? "Canal sprint ↗" : "Full map ↗";
     link.href = full ? "./" : "?full";
+    if (compat) link.search += link.search ? "&compat" : "?compat";
     el("name").parentElement.append(link);
     link.style.cssText = "display:block;font-size:12px;padding:4px 0";
   }
@@ -186,10 +210,10 @@ async function start() {
     const { pos, dir } = sim.sample(sim.s, sim.offset);
     pos.y += 1.24;
     camera.position.copy(pos);
-    const target = sim.sample(sim.s + 9, sim.offset).pos;
-    target.y += 1.16;
-    target.addScaledVector(dir, Math.max(0, sim.s + 9 - sim.length));
-    camera.lookAt(target);
+    const lookAhead = sim.sample(sim.s + 9, sim.offset).pos;
+    lookAhead.y += 1.16;
+    lookAhead.addScaledVector(dir, Math.max(0, sim.s + 9 - sim.length));
+    camera.lookAt(lookAhead);
     if (stream && Math.abs(sim.s - lastStream) > 5) {
       lastStream = sim.s;
       stream.update(pos).catch((err) => {
@@ -198,6 +222,17 @@ async function start() {
       });
     }
     renderer.render(scene, camera);
+    if (compat) {
+      renderer.readRenderTargetPixels(
+        target,
+        0,
+        0,
+        target.width,
+        target.height,
+        pixels,
+      );
+      display.putImageData(frameImage, 0, 0);
+    }
     frames++;
     if (!result && now - stamp > 750) {
       el("stats").textContent =
