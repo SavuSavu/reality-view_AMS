@@ -1,5 +1,7 @@
 import requests, json, concurrent.futures as cf
 from pathlib import Path
+from io import BytesIO
+from PIL import Image
 from pyproj import Transformer
 from shapely.geometry import shape, box, mapping
 from shapely.ops import transform
@@ -22,7 +24,16 @@ def get(url, path, **params):
         )
         r = s.get(url, params=params, timeout=60)
         r.raise_for_status()
-        p.write_bytes(r.content)
+        if p.suffix == '.jpg':
+            with Image.open(BytesIO(r.content)) as im:
+                if im.format != 'JPEG' or im.size != (params['width'], params['height']):
+                    raise ValueError('Unexpected WMS image')
+                im.load()
+        else:
+            r.json()
+        tmp = p.with_suffix('.part')
+        tmp.write_bytes(r.content)
+        tmp.replace(p)
     return p
 
 
@@ -130,5 +141,5 @@ with cf.ThreadPoolExecutor(5) as pool:
     ]
     data = dict(zip(names, pool.map(layer, names)))
     data.update(origin=[X, Y], size=500, cameras=c.result())
-    Path("tile.json").write_text(json.dumps(data, separators=(",", ":")))
     a.result()
+    Path("tile.json").write_text(json.dumps(data, separators=(",", ":")))
