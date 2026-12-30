@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Reality View · Amsterdam</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #112128;
+        color: #fff;
+        font: 500 14px system-ui;
+        overflow: hidden;
+        user-select: none;
+        touch-action: none;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      header,
+      footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 4vw;
+        gap: 12px;
+        text-shadow: 0 2px 6px #000;
+      }
+      header {
+        top: 0;
+        background: linear-gradient(#081316d9, transparent);
+        padding-bottom: 44px;
+      }
+      footer {
+        bottom: 0;
+        background: linear-gradient(transparent, #081316ed);
+        padding-top: 45px;
+      }
+      small {
+        display: block;
+        color: #b8f5db;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font: 700 11px system-ui;
+      }
+      b {
+        font-size: clamp(17px, 3vw, 26px);
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        border: 1px solid #ffffff50;
+        background: #10292de0;
+        border-radius: 12px;
+        color: white;
+        font: 600 16px system-ui;
+        padding: 13px 17px;
+        touch-action: none;
+        cursor: pointer;
+      }
+      button:active,
+      button.on {
+        background: #a7f5ca;
+        color: #162721;
+      }
+      #cue {
+        position: fixed;
+        top: 24%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #102329e6;
+        padding: 14px 20px;
+        border-radius: 14px;
+        text-align: center;
+        max-width: 90vw;
+        width: max-content;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        height: 4px;
+        background: #a7f5ca;
+        width: 0;
+      }
+      #speed {
+        font-size: clamp(25px, 6vw, 50px);
+      }
+      aside {
+        position: fixed;
+        bottom: 2px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 10px;
+        color: #ddd;
+      }
+      a {
+        color: inherit;
+      }
+      #stats {
+        font: 12px monospace;
+      }
+      @media (max-width: 600px) {
+        button {
+          padding: 12px 10px;
+        }
+        header,
+        footer {
+          padding-inline: 10px;
+        }
+        #stats {
+          display: none;
+        }
+        small {
+          font-size: 9px;
+          letter-spacing: 1px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>Reality View · AMS 01</small><b id="name">Canal sprint</b>
+      </div>
+      <div><small id="remaining">Distance</small><b id="time">0.000 s</b></div>
+      <span id="stats"></span><button id="restart">↻ Reset</button>
+    </header>
+    <div id="bar"></div>
+    <div id="cue" role="status">Loading Amsterdam…</div>
+    <footer>
+      <div>
+        <button data-key="ArrowLeft" aria-label="Steer left">◀</button>
+        <button data-key="ArrowRight" aria-label="Steer right">▶</button>
+      </div>
+      <div><b id="speed">0</b> km/h</div>
+      <div>
+        <button data-key="ArrowDown">Brake</button>
+        <button data-key="ArrowUp">Go</button>
+      </div>
+    </footer>
+    <aside>
+      <a href="https://data.overheid.nl/dataset/jtwywakh0dstkg"
+        >Gemeente Amsterdam · adapted panoramas</a
+      >
+      · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+      PDOK BGT / AHN / aerial
+    </aside>
+    <script type="module" src="drive.js"></script>
+  </body>
+</html>

@@ -1,9 +1,15 @@
 # Reality View • Amsterdam 001
 
+## Drive the canal sprint
+
+Use Node 22 and Python 3.12. Run `npm ci` then `npm start` in this directory and open http://127.0.0.1:8080/. Hold ↑ or Go to start, ↓ to brake, ←/→ to move laterally, R or Reset to retry. The finish is 152 m away. This is an assisted sprint: the camera follows the road tangent and the car slows at the lateral limit. No free steering, traffic, suspension, lap circuit or road legality is implied. Time is simulation time; stalls above 100 ms slow the simulation. The HUD shows actual frame rate. This test course uses the canal road, away from the narrow seed path and bridge outliers.
+
+`python course.py` samples a configured axis at half-metre intervals, fits the road centre, checks the 3.5 m corridor and projects samples onto collision triangles. course.json stores Y-up [east, elevation, south] points. Rebuild after changing geography. `npm test` checks a full run, braking, steering, restart, and visual/collider ray intersections. `node test-web.mjs` runs a renderer smoke test using installed Chromium (`CHROMIUM` override) with software WebGL. It serves requests in memory, without external hosting. Hardware and mobile FPS require separate measurement.
+
 ![Street preview](street.png)
 ![Tile](overview.png)
 
-500 × 500 m research tile at 52.38249926 N, 4.96164069 E. Import **tile.glb** for visuals and **collision.glb** as an invisible static triangle collider. Metres, Y up, X east, −Z north in RD New grid axes. Spawn near (0,1.5,0), forward (0.608,0,-0.794). No continuous circuit, guardrails, vehicle controller, solid buildings or validated racing physics. Road surfaces follow smoothed terrain; collider and visual road coincide. Steep outliers near bridges outside the canal segment require engineering before racing. The actual path is narrow. Don't infer vehicle access from the road classification.
+500 × 500 m research tile at 52.38249926 N, 4.96164069 E. Import **tile.glb** for visuals and **collision.glb** as an invisible static triangle collider. Metres, Y up, X east, −Z north in RD New grid axes. Spawn near (0,1.5,0), forward (0.608,0,-0.794). No continuous circuit, guardrails, solid buildings or validated racing physics. Road surfaces follow smoothed terrain; collider and visual road coincide. Steep outliers near bridges outside the canal segment require engineering before racing. The actual path is narrow. Don't infer vehicle access from the road classification.
 
 ## Rebuild
 
