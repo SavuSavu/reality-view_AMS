@@ -59,3 +59,56 @@ for (let i = 0; i < 100000; i++) {
   sim.sample(sim.s);
 }
 console.log("100k physics + position steps ms", performance.now() - t);
+import { decode } from "./streaming.js";
+const manifest = JSON.parse(readFileSync("stream/map.json"));
+let triangles = 0;
+const batches = new Map();
+function key(g, i) {
+  let pts = [];
+  for (let j = i; j < i + 3; j++) {
+    const v = g.index.getX(j);
+    pts.push(
+      ...new Vector3().fromBufferAttribute(g.attributes.position, v).toArray(),
+    );
+  }
+  return pts.join(",");
+}
+world.traverse((o) => {
+  if (o.isMesh) {
+    const g = o.geometry;
+    let faces = new Map();
+    for (let i = 0; i < g.index.count; i += 3) {
+      let k = key(g, i);
+      faces.set(k, (faces.get(k) || 0) + 1);
+    }
+    batches.set(o.name, faces);
+  }
+});
+for (const c of manifest.cells) {
+  let b = readFileSync("stream/" + c.file);
+  const group = decode(
+    b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength),
+    c,
+    {},
+  );
+  for (const mesh of group.children) {
+    let g = mesh.geometry;
+    let faces = batches.get(mesh.name);
+    for (let i = 0; i < g.index.count; i += 3) {
+      let k = key(g, i);
+      assert.ok(faces.get(k) > 0);
+      faces.set(k, faces.get(k) - 1);
+      triangles++;
+    }
+  }
+}
+assert.equal(triangles, manifest.triangles);
+for (const faces of batches.values())
+  assert.ok([...faces.values()].every((n) => n === 0));
+console.log(
+  "Stream parity:",
+  triangles,
+  "faces",
+  manifest.cells.length,
+  "cells",
+);

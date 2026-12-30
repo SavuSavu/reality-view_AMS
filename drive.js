@@ -1,5 +1,6 @@
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { makeStream } from "./streaming.js";
 import { Sprint } from "./simulation.js";
 const el = (id) => document.getElementById(id);
 async function start() {
@@ -23,12 +24,15 @@ async function start() {
   const sun = new T.DirectionalLight(0xffedcc, 2.1);
   sun.position.set(-65, 110, 40);
   scene.add(sun, new T.HemisphereLight(0xe4f6ff, 0xb7af99, 1.9));
-  const [glb, course] = await Promise.all([
-    new GLTFLoader().loadAsync("tile.glb"),
-    fetch("course.json").then((r) => r.json()),
-  ]);
-  scene.add(glb.scene);
+  const course = await fetch("course.json").then((r) => r.json());
   const sim = new Sprint(course);
+  let stream = null;
+  if (new URLSearchParams(location.search).has("stream")) {
+    stream = await makeStream(scene);
+    await stream.update(sim.points[0]);
+    scene.fog.density = 0.012;
+  } else scene.add((await new GLTFLoader().loadAsync("tile.glb")).scene);
+  let lastStream = -Infinity;
   el("name").textContent = course.name;
   const keys = new Set(),
     pointers = new Map();
@@ -117,6 +121,13 @@ async function start() {
     target.y += 1.16;
     target.addScaledVector(dir, Math.max(0, sim.s + 9 - sim.length));
     camera.lookAt(target);
+    if (stream && Math.abs(sim.s - lastStream) > 5) {
+      lastStream = sim.s;
+      stream.update(pos).catch((err) => {
+        el("stats").textContent = err.message;
+        console.error(err);
+      });
+    }
     renderer.render(scene, camera);
     frames++;
     if (now - stamp > 750) {

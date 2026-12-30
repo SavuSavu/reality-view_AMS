@@ -24,7 +24,9 @@ try {
     if (!p.startsWith(process.cwd() + "/")) return route.abort();
     return route.fulfill({ path: p });
   });
-  await page.goto("http://game.test/");
+  await page.goto(
+    "http://game.test/" + (process.argv.includes("--stream") ? "?stream" : ""),
+  );
   await page.waitForFunction(
     () =>
       document.querySelector("#cue").textContent.startsWith("Hold") ||

@@ -126,7 +126,7 @@ def ball(x, y, z, r, c):
 
 
 if __name__ == "__main__":
-    if not Path("wall.jpg").exists() or not Path("track.jpg").exists():
+    if site.get("landmark") and not Path("wall.jpg").exists():
         materials()
     mat = {
         n: tm.visual.material.PBRMaterial(
@@ -138,8 +138,7 @@ if __name__ == "__main__":
         )
         for n, p in [
             ("Ground", "ortho.jpg"),
-            ("Brick", "wall.jpg"),
-            ("Trail", "track.jpg"),
+            *(([("Brick", "wall.jpg")] if site.get("landmark") else [])),
         ]
     }
     s = S / 2
@@ -215,7 +214,7 @@ if __name__ == "__main__":
             roads = region
     for _, g in D["pand"]:
         for p in parts(shape(g).simplify(0.12)):
-            hero = p.contains(Point(*site["landmark"]))
+            hero = bool(site.get("landmark")) and p.contains(Point(*site["landmark"]))
             h = 7 if hero else (3 if p.area < 32 else random.choice([5.7, 6.6, 8.5]))
             base, low, high = field.building(p)
             if low is not None and not hero:

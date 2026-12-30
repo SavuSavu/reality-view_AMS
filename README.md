@@ -48,3 +48,23 @@ Roads and surroundings are partitioned by mapped class and cut on a 5 m grid. Co
 ## V4 • Visual materials
 
 `finishes.py` generates repeating 512 px asphalt, pavers, brick, tile, water and clipped foliage maps. Keep MASK alpha testing and two-sided rendering on Crown. Three crossed cards per tree reduce geometry at the cost of overdraw and silhouettes from above. Road materials are artistic approximations including the seed path. Interior water vertices use an assumed −0.4 m NAP; shoreline vertices follow shared terrain, so bank slopes remain approximate. Blender renders use a procedural sky and sun; GLB consumers supply their own lighting. Geometry is static; no reflections are baked or simulated. Ground outside mapped classes and flat roofs use aerial photography.
+
+## V6 • Stream sections or import a city
+
+Default mode loads the compact full GLB. Open `http://127.0.0.1:8080/?stream` to load geometry near the camera. `python stream.py` builds a 100 m grid of binary sections. Each triangle goes to its centre cell with its original positions; the runtime uses actual bounds, preloads all shared materials once, fetches sections within 210 m, and disposes departed geometry. It recomputes normals per batch, so shading can differ at cell borders. This streams one local world; it does not stitch separate cities or fetch new imagery while driving. The small pilot has fewer draw calls in full-GLB mode. Run `npm test` for triangle parity and `node test-web.mjs --stream` for the streaming drive test.
+
+### Bring licensed data
+
+Run `python city.py SOURCE NEW_GAME` from this repository with Python dependencies installed. No Amsterdam inputs required. It clips features, reprojects them, builds and validates both GLBs, fits a sprint, packs sections and copies the player. In NEW_GAME run `npm ci` and `npm start`. The output directory must be new. For a minimal working example see test_city.py (synthetic WGS84 data transformed to UTM 35N). Provide the following in SOURCE:
+
+- `city.json` using this schema, with a projected metric CRS, an absolute [easting,northing] origin in that CRS, a square side length in metres and all other horizontal positions in **local east/north metres**:
+
+```json
+{"size":100,"crs":"EPSG:32635","origin":[500000,5000000],"credit":"Source, changes and licence URL","spawn":[0,0],"course":{"name":"Example","axis":[[0,-40],[0,40]],"range":[0,80],"halfWidth":1.75}}
+```
+
+- `features.geojson` WGS84 FeatureCollection in longitude,latitude order. `properties.kind` is `road`, `walk`, `grass`, `water`, `building` (Polygon or MultiPolygon) or `tree`, `lamp`, `camera` (Point). Roads must cover spawn. The sprint starts at the first fitted point. Use a mostly straight corridor: range is metres along the axis from its first point, scans extend 16 m on each side. The fitted corridor must remain on road with gentle grades. This is not a general routing algorithm.
+- `ortho.jpg` square, north up, covering the exact extent. Optional `height.npz` as in V3 and `water_level` in the same vertical datum. Without heights the terrain is flat. Only trusted, licensed local packages should be imported.
+- Optional `facades.json` and `facades.jpg` as in V2. Or provide camera records with `timestamp`, `url` (equirectangular JPEG) and optional `heading`, and `projection` in city.json following site.json. For new walls first import with no accepted keys, then run `python /absolute/path/to/repo/facades.py` from NEW_GAME for the review sheet. Add chosen keys and heights to the source config and import to a new folder. Use level panoramas with a common known yaw. Individual pose solving, automatic occlusion removal, licensing checks and provider-specific discovery outside Amsterdam remain manual.
+
+Rebuild Amsterdam from committed inputs: `python build.py && python course.py && python verify.py && python stream.py`. For CI-style checks add `python -m unittest`, `npm ci`, `npm test`, `node test-web.mjs` and `node test-web.mjs --stream`. The browser tests require a Chromium executable.
