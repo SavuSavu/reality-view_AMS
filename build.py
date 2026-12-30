@@ -145,7 +145,7 @@ if __name__ == "__main__":
     field = Field(D)
     buildings = []
     facades = (
-        json.loads(Path("facades.json").read_text())
+        json.loads(Path("facades.json").read_text(encoding="utf-8"))
         if Path("facades.json").exists()
         else {}
     )

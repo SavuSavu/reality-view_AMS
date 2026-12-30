@@ -4,7 +4,7 @@ from shapely.geometry import shape, Point
 
 scene = tm.load_scene("tile.glb", process=False)
 if Path("facades.json").exists():
-    recs = json.loads(Path("facades.json").read_text())
+    recs = json.loads(Path("facades.json").read_text(encoding="utf-8"))
     projected = scene.geometry["Facades"]
     assert len(projected.faces) == len(recs) * 2
     assert ((projected.visual.uv >= 0) & (projected.visual.uv <= 1)).all()

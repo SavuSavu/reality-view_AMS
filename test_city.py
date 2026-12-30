@@ -17,12 +17,14 @@ class ImportTest(unittest.TestCase):
                 origin=[500000, 5000000],
                 crs="EPSG:32635",
                 spawn=[0, 0],
-                credit="Synthetic sample",
+                credit="Łódź & Zürich",
                 course=dict(
-                    axis=[[0, -40], [0, 40]], range=[0, 80], halfWidth=1.75, name="Test"
+                    axis=[[0, -40], [0, 40]], range=[0, 80], halfWidth=1.75, name="Łódź"
                 ),
             )
-            (p / "city.json").write_text(json.dumps(cfg))
+            (p / "city.json").write_text(
+                json.dumps(cfg, ensure_ascii=False), encoding="utf-8"
+            )
             Image.new("RGB", (128, 128), "green").save(p / "ortho.jpg")
             features = []
             unproject = Transformer.from_crs(32635, 4326, always_xy=True).transform
@@ -40,17 +42,26 @@ class ImportTest(unittest.TestCase):
                     dict(
                         type="Feature",
                         geometry=mapping(geom),
-                        properties=dict(kind=kind),
+                        properties=dict(kind=kind, label="Zürich"),
                     )
                 )
             (p / "features.geojson").write_text(
-                json.dumps(dict(type="FeatureCollection", features=features))
+                json.dumps(
+                    dict(type="FeatureCollection", features=features),
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
             )
             build(p, out)
             self.assertTrue((out / "stream/map.json").exists())
             self.assertEqual(
-                json.loads((out / "course.json").read_text())["name"], "Test"
+                json.loads((out / "course.json").read_text(encoding="utf-8"))["name"],
+                "Łódź",
             )
             self.assertFalse((out / "seed.json").exists())
-            self.assertIn("Synthetic sample", (out / "index.html").read_text())
-            self.assertNotIn("Amsterdam", (out / "index.html").read_text())
+            self.assertIn(
+                "Łódź &amp; Zürich", (out / "index.html").read_text(encoding="utf-8")
+            )
+            self.assertNotIn(
+                "Amsterdam", (out / "index.html").read_text(encoding="utf-8")
+            )

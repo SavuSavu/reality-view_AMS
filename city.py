@@ -21,7 +21,7 @@ KINDS = {
 
 
 def convert(src, target):
-    cfg = json.loads((src / "city.json").read_text())
+    cfg = json.loads((src / "city.json").read_text(encoding="utf-8"))
     size = cfg["size"]
     origin = cfg["origin"]
     bounds = box(-size / 2, -size / 2, size / 2, size / 2)
@@ -38,7 +38,9 @@ def convert(src, target):
 
     data = {k: [] for k, _ in KINDS.values()}
     data.update(origin=origin, size=size, cameras=[], crs=cfg["crs"])
-    for feature in json.loads((src / "features.geojson").read_text())["features"]:
+    for feature in json.loads((src / "features.geojson").read_text(encoding="utf-8"))[
+        "features"
+    ]:
         props = feature["properties"]
         kind = props["kind"]
         geo = transform(local, shape(feature["geometry"])).intersection(bounds)
@@ -71,10 +73,10 @@ def convert(src, target):
         if k in cfg:
             site[k] = cfg[k]
     for name, value in [("tile", data), ("site", site)]:
-        (target / (name + ".json")).write_text(json.dumps(value))
+        (target / (name + ".json")).write_text(json.dumps(value), encoding="utf-8")
     if not cfg.get("credit"):
         raise ValueError("Supply source credit")
-    (target / "credit.json").write_text(json.dumps(cfg["credit"]))
+    (target / "credit.json").write_text(json.dumps(cfg["credit"]), encoding="utf-8")
     with Image.open(src / "ortho.jpg") as im:
         if im.width != im.height:
             raise ValueError("Square orthophoto required")
@@ -92,7 +94,7 @@ def build(src, dest):
         t = Path(tmp)
         convert(src, t)
         if (
-            json.loads((t / "site.json").read_text())
+            json.loads((t / "site.json").read_text(encoding="utf-8"))
             .get("projection", {})
             .get("accepted")
             and not (t / "facades.json").exists()
@@ -115,7 +117,7 @@ def build(src, dest):
             shutil.copy(ROOT / file, t)
         page = (
             (t / "index.html")
-            .read_text()
+            .read_text(encoding="utf-8")
             .replace("Amsterdam", "City")
             .replace("AMS 01", "Sprint")
             .replace("Canal sprint", "Street sprint")
@@ -123,12 +125,12 @@ def build(src, dest):
         page = re.sub(
             r"<aside>.*?</aside>",
             lambda _: "<aside>"
-            + html.escape(json.loads((t / "credit.json").read_text()))
+            + html.escape(json.loads((t / "credit.json").read_text(encoding="utf-8")))
             + "</aside>",
             page,
             flags=re.S,
         )
-        (t / "index.html").write_text(page)
+        (t / "index.html").write_text(page, encoding="utf-8")
         t.rename(dest)
 
 
