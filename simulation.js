@@ -18,7 +18,12 @@ export class Sprint {
   sample(s, offset = 0) {
     const d = MathUtils.clamp(s, 0, this.length);
     let i = 1;
-    while (i < this.dist.length - 1 && this.dist[i] < d) i++;
+    let hi = this.dist.length - 1;
+    while (i < hi) {
+      const mid = (i + hi) >>> 1;
+      if (this.dist[mid] < d) i = mid + 1;
+      else hi = mid;
+    }
     const a = this.points[i - 1],
       b = this.points[i],
       t = (d - this.dist[i - 1]) / (this.dist[i] - this.dist[i - 1]);

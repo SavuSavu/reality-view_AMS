@@ -64,6 +64,7 @@
       -15,
       139
     ],
-    "halfWidth": 1.75
+    "halfWidth": 1.75,
+    "district": true
   }
 }

@@ -3,17 +3,27 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { makeStream } from "./streaming.js";
 import { Sprint } from "./simulation.js";
 const el = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
 async function start() {
+  const mobile = matchMedia("(pointer:coarse)").matches;
+  const bench = query.has("bench");
+  let elapsed = 0,
+    samples = [],
+    result = "",
+    warm = 0;
+
   const renderer = new T.WebGLRenderer({
-    antialias: true,
+    antialias: !mobile && !query.has("full"),
     powerPreference: "high-performance",
   });
   document.body.prepend(renderer.domElement);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(73, 1, 0.08, 480);
   function resize() {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 1.5));
     camera.aspect = innerWidth / innerHeight;
+    camera.fov = camera.aspect < 0.8 ? 92 : 73;
     camera.updateProjectionMatrix();
     renderer.setSize(innerWidth, innerHeight);
   }
@@ -24,19 +34,60 @@ async function start() {
   const sun = new T.DirectionalLight(0xffedcc, 2.1);
   sun.position.set(-65, 110, 40);
   scene.add(sun, new T.HemisphereLight(0xe4f6ff, 0xb7af99, 1.9));
-  const course = await fetch("course.json").then((r) => r.json());
+  const full = query.has("full");
+  const course = await fetch(
+    full ? "district/course.json" : "course.json",
+  ).then((r) => r.json());
   const sim = new Sprint(course);
+  const startDistance = bench && full && query.has("canal") ? 1350 : 0;
+  sim.s = startDistance;
+  const spawn = sim.sample(startDistance).pos;
   let stream = null;
   if (new URLSearchParams(location.search).has("stream")) {
     stream = await makeStream(scene);
-    await stream.update(sim.points[0]);
+    await stream.update(spawn);
     scene.fog.density = 0.012;
   } else scene.add((await new GLTFLoader().loadAsync("tile.glb")).scene);
+  if (full) {
+    camera.far = 165;
+    camera.updateProjectionMatrix();
+    const { district, subdivide } = await import("./district.js");
+    const update = district(scene);
+    const central = stream;
+    stream = { update: (p) => Promise.all([update(p), central?.update(p)]) };
+    scene.fog.density = 0.014;
+    const [deck, bridges] = await Promise.all([
+      new GLTFLoader().loadAsync("district/deck.glb"),
+      new GLTFLoader().loadAsync("district/bridges.glb"),
+      stream.update(spawn),
+    ]);
+    scene.add(bridges.scene);
+    deck.scene.traverse((o) => {
+      if (o.isMesh)
+        o.material = new T.MeshBasicMaterial({
+          map: o.material.map,
+          vertexColors: !!o.geometry.attributes.color,
+          side: T.DoubleSide,
+        });
+    });
+    scene.add(subdivide(deck.scene));
+  }
   let lastStream = -Infinity;
   el("name").textContent = course.name;
+  if (course.district || full) {
+    const link = document.createElement("a");
+    link.textContent = full ? "Canal sprint ↗" : "Full map ↗";
+    link.href = full ? "./" : "?full";
+    el("name").parentElement.append(link);
+    link.style.cssText = "display:block;font-size:12px;padding:4px 0";
+  }
   const keys = new Set(),
     pointers = new Map();
-  const held = (k) => keys.has(k) || [...pointers.values()].includes(k);
+  const held = (k) => {
+    if (keys.has(k)) return true;
+    for (const value of pointers.values()) if (value === k) return true;
+    return false;
+  };
   const clear = () => {
     keys.clear();
     pointers.clear();
@@ -45,6 +96,11 @@ async function start() {
   const reset = () => {
     clear();
     sim.reset();
+    sim.s = startDistance;
+    elapsed = 0;
+    samples = [];
+    result = "";
+    warm = 0;
   };
   el("restart").onclick = reset;
   addEventListener("keydown", (e) => {
@@ -62,10 +118,14 @@ async function start() {
       pointers.set(e.pointerId, b.dataset.key);
       b.classList.add("on");
     };
-    b.onlostpointercapture = (e) => {
-      pointers.delete(e.pointerId);
-      b.classList.remove("on");
-    };
+    b.oncontextmenu = (e) => e.preventDefault();
+    b.onpointerup =
+      b.onpointercancel =
+      b.onlostpointercapture =
+        (e) => {
+          pointers.delete(e.pointerId);
+          b.classList.remove("on");
+        };
   }
   const flag = new T.Group(),
     finish = sim.sample(sim.length);
@@ -103,12 +163,21 @@ async function start() {
     frames = 0,
     stamp = last;
   function frame(now) {
+    if (bench && !result && warm++ > 10) {
+      samples.push(now - last);
+      elapsed += now - last;
+      if (elapsed >= 6000 || sim.state === "finished") {
+        const sorted = [...samples].sort((a, b) => a - b);
+        result = `${renderer.domElement.width}×${renderer.domElement.height} · ${((1000 * samples.length) / elapsed).toFixed(1)} fps · p95 ${Math.round(sorted[Math.ceil(0.95 * sorted.length) - 1])} ms · ${samples.length} frames`;
+        el("stats").textContent = result;
+      }
+    }
     acc += Math.min(0.1, (now - last) / 1000);
     last = now;
     while (acc >= 1 / 120) {
       sim.tick(
         1 / 120,
-        held("ArrowUp"),
+        held("ArrowUp") || (bench && warm > 10 && !result),
         held("ArrowDown"),
         Number(held("ArrowRight")) - Number(held("ArrowLeft")),
       );
@@ -130,7 +199,7 @@ async function start() {
     }
     renderer.render(scene, camera);
     frames++;
-    if (now - stamp > 750) {
+    if (!result && now - stamp > 750) {
       el("stats").textContent =
         `${Math.round((frames * 1000) / (now - stamp))} fps · ${renderer.info.render.calls} calls`;
       frames = 0;
@@ -141,7 +210,7 @@ async function start() {
       sim.state === "finished"
         ? `Finish · ${sim.time.toFixed(3)} s · R to restart`
         : "Hold Go or ↑ · ← → steer · ↓ brake";
-    el("bar").style.width = (100 * sim.s) / sim.length + "%";
+    el("bar").style.transform = `scaleX(${sim.s / sim.length})`;
     el("remaining").textContent = Math.ceil(sim.length - sim.s) + " m left";
     el("time").textContent = sim.time.toFixed(3) + " s";
     el("speed").textContent = Math.round(sim.speed * 3.6);

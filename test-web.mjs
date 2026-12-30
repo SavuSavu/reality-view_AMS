@@ -24,8 +24,12 @@ try {
     if (!p.startsWith(process.cwd() + "/")) return route.abort();
     return route.fulfill({ path: p });
   });
+
   await page.goto(
-    "http://game.test/" + (process.argv.includes("--stream") ? "?stream" : ""),
+    "http://game.test/?" +
+      ["stream", "full"]
+        .filter((k) => process.argv.includes("--" + k))
+        .join("&"),
   );
   await page.waitForFunction(
     () =>
@@ -60,11 +64,12 @@ try {
     }
     requestAnimationFrame(frame);
   });
+  page.on("pageerror", (e) => console.error(e));
   await page.keyboard.down("ArrowUp");
   await page.waitForFunction(
     () => document.querySelector("#cue").textContent.startsWith("Finish"),
     null,
-    { timeout: 90000 },
+    { timeout: process.argv.includes("--full") ? 480000 : 90000 },
   );
   await page.keyboard.up("ArrowUp");
   console.log(

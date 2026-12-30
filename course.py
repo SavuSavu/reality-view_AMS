@@ -53,6 +53,7 @@ def course(cfg):
                 points=out.round(5).tolist(),
                 halfWidth=cfg["halfWidth"],
                 name=cfg["name"],
+                district=cfg.get("district", False),
             )
         )
     )
