@@ -72,3 +72,28 @@ print(
     sum(len(m.faces) for m in scene.geometry.values()),
     round(g.area, 2),
 )
+
+# Exact 3-D matching after float32 export, including inter-material edges.
+from collections import Counter
+
+edges = Counter()
+half = json.load(open("tile.json"))["size"] / 2
+for name in ["Road", "Walk", "Grass", "Water", "Ground"]:
+    if name not in scene.geometry:
+        continue
+    m = scene.geometry[name]
+    for a, b in m.vertices[m.edges]:
+        edges[tuple(sorted((tuple(a), tuple(b))))] += 1
+bad = [
+    (a, b, n)
+    for (a, b), n in edges.items()
+    if n != (1 if any(a[i] == b[i] and abs(a[i]) == half for i in (0, 2)) else 2)
+]
+print("Surface edges", len(edges), "mismatches", len(bad))
+assert not bad, bad[:3]
+area = sum(
+    m.area_faces @ m.face_normals[:, 1]
+    for k, m in scene.geometry.items()
+    if k in ["Road", "Walk", "Grass", "Water", "Ground"]
+)
+assert abs(area - 4 * half**2) < 0.01, area

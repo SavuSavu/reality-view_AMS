@@ -9,7 +9,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 import shapely
 from elevation import Field
-from surfaces import layers, surface_mesh
+from surfaces import partition
 
 D = json.load(open("tile.json"))
 S = D["size"]
@@ -178,8 +178,7 @@ if __name__ == "__main__":
         metallicFactor=0,
         doubleSided=True,
     )
-    for name, region in layers(D, site):
-        v, f = surface_mesh(region, field)
+    for name, region, v, f in partition(D, site, field):
         if name == "Road":
             Path("roads.geojson").write_text(json.dumps(region.__geo_interface__))
             mesh("RoadCollision", v, f, color=[95, 92, 82, 255])
@@ -301,7 +300,8 @@ if __name__ == "__main__":
                         color=[170, 79, 44, 255],
                     )
             if not pitched:
-                flat("Ground", p, h, lambda v: v / S + 0.5)
+                mat["FlatRoof"] = mat["Ground"]
+                flat("FlatRoof", p, h, lambda v: v / S + 0.5)
     for _, g in D["vegetatieobject_punt"]:
         x, y = g["coordinates"]
         h = random.uniform(6, 10)
