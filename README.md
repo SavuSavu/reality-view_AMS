@@ -3,7 +3,7 @@
 ![Street preview](street.png)
 ![Tile](overview.png)
 
-500 × 500 m research tile at 52.38249926 N, 4.96164069 E. Import **tile.glb** for visuals and **collision.glb** as an invisible static triangle collider. Metres, Y up, X east, −Z north in RD New grid axes. Spawn near (0,1.5,0), forward (0.608,0,-0.794). No continuous circuit, guardrails, vehicle controller, solid buildings or validated racing physics. Road surfaces are level; collision y=0.008, trail y=0.025. The actual path is narrow. Don't infer vehicle access from the road classification.
+500 × 500 m research tile at 52.38249926 N, 4.96164069 E. Import **tile.glb** for visuals and **collision.glb** as an invisible static triangle collider. Metres, Y up, X east, −Z north in RD New grid axes. Spawn near (0,1.5,0), forward (0.608,0,-0.794). No continuous circuit, guardrails, vehicle controller, solid buildings or validated racing physics. Road surfaces follow smoothed terrain; collider and visual road coincide. Steep outliers near bridges outside the canal segment require engineering before racing. The actual path is narrow. Don't infer vehicle access from the road classification.
 
 ## Rebuild
 
@@ -32,3 +32,9 @@ Gemeente Amsterdam [panorama API](https://api.data.amsterdam.nl/panorama/panoram
 `python facades.py` optionally regenerates the atlas from 2025 360geo imagery (network or cache required). `site.json` defines the street corridor and a manual selection of wall endpoint keys with estimated eave heights in metres. View cache/review.jpg and cache/keys.json after running without accepted entries in a fresh directory. Candidate selection checks front-facing angles, distance and line of sight against footprints; each accepted wall uses one camera, no blending. Camera height is estimated, north is approximated by grid north. Shadows, planters and parked objects can be baked into the image. Unselected walls use flat materials except the original landmark. Atlas capacity is 25 wall patches. `python -m unittest` checks yaw, azimuth and vertical convention.
 
 Panoramas © [Gemeente Amsterdam, Kernregistratie Panoramabeelden](https://data.overheid.nl/dataset/jtwywakh0dstkg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped, reprojected, resized and packed into textures. Retain this notice when distributing. [Amsterdam documents north-facing normalization](https://amsterdam.github.io/projects/open-panorama/). Other providers may need different yaw and eye heights.
+
+## V3 • Vertical alignment
+
+The included height.npz contains two 1000² Float32 arrays dtm and dsm in metres, missing values NaN, matching the tile origin and extent, pixel centres counted from northwest. `python elevation.py` requests [Rijkswaterstaat AHN](https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/wcs/v1_0?SERVICE=WCS&REQUEST=GetCapabilities) via PDOK at 0.5 m spacing. Clear cached TIFF files when changing tiles. Other cities can supply the same arrays. Terrain fills gaps by nearest valid cell then smooths at sigma 1.6 m. All geometry uses a local vertical reference (centre datum in survey.json). Without a height file the builder uses flat terrain and estimated heights.
+
+Roads and surroundings are partitioned by mapped class and cut on a 5 m grid. Collider and visible road share triangles. Curbs are visual 9 cm strips. Roof estimates use 20th and 90th percentiles inside inset footprints; foliage can bias them. Photo heights and the seed house have priority over automated eaves. Estimated pitched roofs are simple fans on suitable footprints, not surveyed roof planes. Ground heights under water and buildings are interpolated. No banked track, suspension or physical curbs.

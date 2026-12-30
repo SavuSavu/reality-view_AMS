@@ -8,6 +8,8 @@ from shapely.geometry import shape, Point
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 import shapely
+from elevation import Field
+from surfaces import layers, surface_mesh
 
 D = json.load(open("tile.json"))
 S = D["size"]
@@ -105,14 +107,19 @@ def solid(m, c):
 
 
 def pole(x, y, h, r, c):
-    solid(tm.creation.cylinder(r, h, sections=7).apply_translation([x, y, h / 2]), c)
+    solid(
+        tm.creation.cylinder(r, h, sections=7).apply_translation(
+            [x, y, h / 2 + field.at(x, y)]
+        ),
+        c,
+    )
 
 
 def ball(x, y, z, r, c):
     solid(
         tm.creation.icosphere(subdivisions=1)
         .apply_scale(r)
-        .apply_translation([x, y, z]),
+        .apply_translation([x, y, z + field.at(x, y)]),
         c,
     )
 
@@ -135,6 +142,8 @@ if __name__ == "__main__":
         ]
     }
     s = S / 2
+    field = Field(D)
+    buildings = []
     facades = (
         json.loads(Path("facades.json").read_text())
         if Path("facades.json").exists()
@@ -148,7 +157,7 @@ if __name__ == "__main__":
             metallicFactor=0,
             doubleSided=True,
         )
-    quad("Ground", [[-s, -s, 0], [s, -s, 0], [s, s, 0], [-s, s, 0]])
+
     rng = np.random.default_rng(42)
     if not Path("grass.jpg").exists():
         noise = sum(
@@ -169,13 +178,46 @@ if __name__ == "__main__":
         metallicFactor=0,
         doubleSided=True,
     )
-    for _, g in D.get("begroeidterreindeel", []):
-        for p in parts(shape(g).simplify(0.12)):
-            flat("Grass", p, 0.012, lambda v: v / 4)
+    for name, region in layers(D, site):
+        v, f = surface_mesh(region, field)
+        if name == "Road":
+            Path("roads.geojson").write_text(json.dumps(region.__geo_interface__))
+            mesh("RoadCollision", v, f, color=[95, 92, 82, 255])
+        if name not in mat:
+            mat[name] = tm.visual.material.PBRMaterial(
+                name=name,
+                baseColorTexture=Image.open("ortho.jpg"),
+                roughnessFactor=1,
+                metallicFactor=0,
+            )
+        mesh(name, v, f, v[:, :2] / 4 if name == "Grass" else v[:, :2] / S + 0.5)
+        if name == "Walk":
+            for poly in parts(region):
+                for ring in [poly.exterior, *poly.interiors]:
+                    pts = shapely.get_coordinates(shapely.segmentize(ring, 3))
+                    z = field.sample(pts)
+                    # Visible curb strips only along the road-facing edge.
+                    for i, (p, q) in enumerate(zip(pts, pts[1:])):
+                        if roads.distance(Point((p + q) / 2)) < 0.035:
+                            quad(
+                                "Curbs",
+                                [
+                                    (*p, z[i] - 0.04),
+                                    (*q, z[i + 1] - 0.04),
+                                    (*q, z[i + 1] + 0.09),
+                                    (*p, z[i] + 0.09),
+                                ],
+                                color=[150, 146, 136, 255],
+                            )
+        if name == "Road":
+            roads = region
     for _, g in D["pand"]:
         for p in parts(shape(g).simplify(0.12)):
             hero = p.contains(Point(*site["landmark"]))
             h = 7 if hero else (3 if p.area < 32 else random.choice([5.7, 6.6, 8.5]))
+            base, low, high = field.building(p)
+            if low is not None and not hero:
+                h = low
             ring = list(p.exterior.coords)
             heights = [
                 facades[wall_key(a, b)]["height"]
@@ -186,10 +228,45 @@ if __name__ == "__main__":
                 if len(set(heights)) != 1:
                     raise ValueError("Set one common projection height per footprint")
                 h = heights[0]
+                # The photo crop starts at camera ground level. On a dike the
+                # rear of the footprint can be metres below the entrance.
+                entrance = float(
+                    np.median(
+                        [
+                            field.at(*facades[wall_key(a, b)]["camera"][:2])
+                            for a, b in zip(ring, ring[1:])
+                            if wall_key(a, b) in facades
+                        ]
+                    )
+                )
+                if high is not None:
+                    high += base - entrance
+                base = entrance
+            buildings.append(
+                dict(
+                    centroid=list(p.centroid.coords[0]),
+                    base=base,
+                    eave=h,
+                    low=low,
+                    high=high,
+                )
+            )
+            rise = 2.7 if hero else (min(4.5, max(0, high - h)) if high else 0)
+            if rise < 0.65:
+                rise = 0
+            h += base
             cx, cy = p.representative_point().coords[0]
+            pitched = rise > 0 and all(
+                p.buffer(0.01).covers(shapely.LineString([(cx, cy), a])) for a in ring
+            )
             for a, b in zip(ring, ring[1:]):
                 length = math.dist(a, b)
-                vertices = [(*a, 0), (*b, 0), (*b, h), (*a, h)]
+                vertices = [(*a, base), (*b, base), (*b, h), (*a, h)]
+                quad(
+                    "Details",
+                    [(*a, base - 3), (*b, base - 3), (*b, base), (*a, base)],
+                    color=[98, 84, 75, 255],
+                )
                 rec = facades.get(wall_key(a, b))
                 if rec:
                     x, y, w, t = rec["rect"]
@@ -216,14 +293,14 @@ if __name__ == "__main__":
                             ]
                         ),
                     )
-                if hero:
+                if pitched:
                     mesh(
                         "Details",
-                        [(*a, h), (*b, h), (cx, cy, h + 2.7)],
+                        [(*a, h), (*b, h), (cx, cy, h + rise)],
                         [[0, 1, 2]],
                         color=[170, 79, 44, 255],
                     )
-            if not hero:
+            if not pitched:
                 flat("Ground", p, h, lambda v: v / S + 0.5)
     for _, g in D["vegetatieobject_punt"]:
         x, y = g["coordinates"]
@@ -245,33 +322,9 @@ if __name__ == "__main__":
         x, y = g["coordinates"]
         pole(x, y, 5, 0.075, [65, 70, 69, 255])
         ball(x, y, 5, [0.28, 0.28, 0.16], [229, 225, 199, 255])
-    roads = unary_union([shape(g) for k, g in D["wegdeel"] if k == site["road_class"]])
-    # Remove sub-millimetre overlay slivers before float32 GLB serialization.
-    roads = shapely.set_precision(roads, 0.001).simplify(0.003)
-    Path("roads.geojson").write_text(json.dumps(roads.__geo_interface__))
-    triangles = shapely.get_parts(shapely.constrained_delaunay_triangles(roads))
-    coords = (
-        shapely.get_coordinates(shapely.orient_polygons(triangles))
-        .reshape(-1, 4, 2)[:, :3]
-        .reshape(-1, 2)
+    Path("survey.json").write_text(
+        json.dumps(dict(datum=field.datum, buildings=buildings), indent=2)
     )
-    mesh(
-        "RoadCollision",
-        np.column_stack([coords, np.full(len(coords), 0.008)]),
-        np.arange(len(coords)).reshape(-1, 3),
-        color=[95, 92, 82, 255],
-    )
-    angle = math.radians(site["bearing"])
-    co, si = math.cos(angle), math.sin(angle)
-    for k, g in D["wegdeel"]:
-        if k == site["road_class"] and shape(g).distance(Point(*site["trail"])) < 1:
-            for p in parts(shape(g)):
-                flat(
-                    "Trail",
-                    p,
-                    0.025,
-                    lambda v: v @ np.array([[co, si], [-si, co]]) / [3.2, 7] + [0.5, 0],
-                )
     for name, ms in groups.items():
         m = tm.util.concatenate(ms)
         m.apply_transform(tm.transformations.rotation_matrix(-math.pi / 2, [1, 0, 0]))
