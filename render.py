@@ -1,0 +1,29 @@
+import bpy, mathutils, os
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=os.path.abspath("tile.glb"))
+s = bpy.context.scene
+s.render.engine = "CYCLES"
+s.cycles.samples = 3
+s.cycles.max_bounces = 2
+s.render.resolution_x = 1024
+s.render.resolution_y = 576
+s.render.resolution_percentage = 100
+s.world = bpy.data.worlds.new("Day")
+s.world.use_nodes = True
+s.world.node_tree.nodes["Background"].inputs[0].default_value = (0.51, 0.7, 1, 1)
+bpy.ops.object.light_add(type="SUN", rotation=(0.52, 0.47, -0.25))
+bpy.context.object.data.energy = 3.3
+bpy.ops.object.camera_add()
+c = s.camera = bpy.context.object
+c.data.lens = 23
+for name, pos, target in [
+    ("street", (-2, -3, 1.7), (-1, 10, 3)),
+    ("overview", (170, -290, 310), (0, 0, 0)),
+]:
+    c.location = pos
+    c.rotation_euler = (
+        (mathutils.Vector(target) - c.location).to_track_quat("-Z", "Y").to_euler()
+    )
+    s.render.filepath = os.path.abspath(name + ".png")
+    bpy.ops.render.render(write_still=True)

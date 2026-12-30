@@ -1,0 +1,26 @@
+# Reality View • Amsterdam 001
+
+![Street preview](street.png)
+![Tile](overview.png)
+
+500 × 500 m research tile at 52.38249926 N, 4.96164069 E. Import **tile.glb** for visuals and **collision.glb** as an invisible static triangle collider. Metres, Y up, X east, −Z north in RD New grid axes. Spawn near (0,1.5,0), forward (0.608,0,-0.794). No continuous circuit, guardrails, vehicle controller, solid buildings or validated racing physics. Road surfaces are level; collision y=0.008, trail y=0.025. The actual path is narrow. Don't infer vehicle access from the road classification.
+
+## Rebuild
+
+Python 3.12: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`, `.venv/bin/python build.py`, `.venv/bin/python verify.py`. Optional `blender -b --python-exit-code 1 -P render.py` (5.2). Committed inputs work offline. To refresh geography remove cache/ and ortho.jpg then run `.venv/bin/python fetch.py` before building. Delete wall.jpg and track.jpg to repeat photo extraction. Keep the 2025 camera record for reproducibility. HTTP 200 from WMS can contain XML; verify JPEG before using a new layer.
+
+## Data contract
+
+fetch.py is the Amsterdam/PDOK adapter. tile.json uses local [east,north] metres relative to origin in EPSG:28992. roads.geojson uses the same local axes, not RFC 7946 longitude/latitude. To port, supply a square north-up ortho.jpg, size in metres, and arrays of [class,geometry] using the same keys: pand buildings, wegdeel pavement, begroeidterreindeel planting, vegetatieobject_punt trees, paal lights. Use polygons or multipolygons and individual points. waterdeel is reference only. Cameras are [east,north,reported heading,UTC,image URL]; provider heading may be zero. Supply wall.jpg and track.jpg for offline use. Set site.json landmark and trail points, clockwise grid bearing and road class. Amsterdam pixel controls in materials() and preview camera poses need replacement per site. Use separate directories for tiles; caches are site-specific.
+
+## What the pictures support
+
+The May 2016 8000 px panorama supplied the manually rectified brick wall. A nearby October 2025 4000 px frame supplied the path patch. The index contains 2,883 camera records, 273 from 2025. Only two images were sampled. These are historical surveys. The wall repeats, building heights and roof shapes are estimates, trees are simplified, and the aerial base includes baked shadows and boats. No depth reconstruction, live feed or on-device FPS test yet.
+
+### Research direction
+
+[Tesla AI](https://www.tesla.com/AI) motivates separating camera observations from a stable world representation. Here the metric map anchors geometry offline. For the next experiment choose a 50 m segment, align adjacent same-year frames to surveyed corners, project each wall into several panoramas, reject occluded and grazing views using depth, mask moving objects and bake the sharpest consistent patches into an atlas. Check seams and corner error against a held-out camera at driver height. Compare [COLMAP](https://colmap.github.io/) on small perspective crops where geometry is missing. [Gaussian splatting](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) is a visual comparator for a short segment; retain separate collision surfaces and measure memory and frame times before extending. Neither approach was trained or benchmarked here. Prioritize unique street-facing walls, terrain heights, vegetation cards and road continuity before expanding.
+
+### Sources
+
+Gemeente Amsterdam [panorama API](https://api.data.amsterdam.nl/panorama/panoramas/) (seed.json and tile.json retain image links), Kadaster/PDOK [BGT](https://api.pdok.nl/kadaster/bgt/ogc/v1/collections) clipped to tile with ended registrations removed, [PDOK aerial WMS](https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities) 2025_orthoHR at 2048². Retain attribution. Verify imagery redistribution and commercial game rights with providers before publication. Raw street photographs excluded.
