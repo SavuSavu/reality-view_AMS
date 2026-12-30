@@ -10,8 +10,11 @@ if Path("facades.json").exists():
     assert ((projected.visual.uv >= 0) & (projected.visual.uv <= 1)).all()
     assert len({tuple(r["rect"]) for r in recs.values()}) == len(recs)
     for tag, rec in recs.items():
+        if 'sources' in rec:
+            assert rec['camera'] == rec['sources'][0] and len(rec['sources']) >= 2
         x, y, w, h = rec["rect"]
-        uv = projected.visual.uv * [2048, -2048] + [0, 2048]
+        width, height = projected.visual.material.baseColorTexture.size
+        uv = projected.visual.uv * [width, -height] + [0, height]
         points = projected.vertices[
             ((uv >= [x - 0.01, y - 0.01]) & (uv <= [x + w + 0.01, y + h + 0.01])).all(
                 axis=1
@@ -25,7 +28,7 @@ if Path("facades.json").exists():
     print(
         len(recs),
         "photo walls from",
-        len({r["camera"][4] for r in recs.values()}),
+        len({c[4] for r in recs.values() for c in r.get('sources', [r['camera']])}),
         "views",
     )
 road = tm.load_scene("collision.glb", process=False)

@@ -270,5 +270,1585 @@
       "2025-10-01T13:09:17Z",
       "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00097/equirectangular/panorama_4000.jpg"
     ]
+  },
+  "175.893,236.741,173.908,242.040": {
+    "rect": [
+      2248,
+      8,
+      208,
+      208
+    ],
+    "height": 6.904151916503906,
+    "camera": [
+      188.084,
+      242.525,
+      0.0,
+      "2025-10-01T13:27:05Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00097/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        188.084,
+        242.525,
+        0.0,
+        "2025-10-01T13:27:05Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00097/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        186.032,
+        247.081,
+        0.0,
+        "2025-10-01T13:27:03Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00096/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "105.631,162.978,110.338,159.301": {
+    "rect": [
+      2472,
+      8,
+      208,
+      208
+    ],
+    "height": 6.732443332672119,
+    "camera": [
+      103.974,
+      153.415,
+      0.0,
+      "2025-10-01T13:19:01Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00068/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        103.974,
+        153.415,
+        0.0,
+        "2025-10-01T13:19:01Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00068/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        106.108,
+        148.902,
+        0.0,
+        "2025-10-01T13:19:03Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00069/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        100.486,
+        156.992,
+        0.0,
+        "2025-10-01T13:19:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00067/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "177.878,231.440,175.893,236.741": {
+    "rect": [
+      2696,
+      8,
+      208,
+      208
+    ],
+    "height": 6.945151710510254,
+    "camera": [
+      190.058,
+      237.934,
+      0.0,
+      "2025-10-01T13:27:09Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00098/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        190.058,
+        237.934,
+        0.0,
+        "2025-10-01T13:27:09Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00098/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        192.016,
+        233.322,
+        0.0,
+        "2025-10-01T13:27:13Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00099/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "194.283,186.536,192.638,191.950": {
+    "rect": [
+      2920,
+      8,
+      208,
+      208
+    ],
+    "height": 3.8455746173858643,
+    "camera": [
+      206.206,
+      190.637,
+      0.0,
+      "2025-10-01T13:27:26Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00108/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        206.206,
+        190.637,
+        0.0,
+        "2025-10-01T13:27:26Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00108/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        208.039,
+        185.979,
+        0.0,
+        "2025-10-01T13:27:27Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00109/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "189.769,191.075,188.794,194.284": {
+    "rect": [
+      3144,
+      8,
+      208,
+      208
+    ],
+    "height": 3.8455746173858643,
+    "camera": [
+      204.579,
+      195.36,
+      0.0,
+      "2025-10-01T13:27:25Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00107/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        204.579,
+        195.36,
+        0.0,
+        "2025-10-01T13:27:25Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00107/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        201.614,
+        204.91,
+        0.0,
+        "2025-10-01T13:27:22Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00105/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "212.608,123.581,206.057,136.440": {
+    "rect": [
+      3368,
+      8,
+      208,
+      208
+    ],
+    "height": 4.237006664276123,
+    "camera": [
+      223.484,
+      134.597,
+      0.0,
+      "2025-09-04T10:34:17Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01260/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        223.484,
+        134.597,
+        0.0,
+        "2025-09-04T10:34:17Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01260/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        221.654,
+        139.26,
+        0.0,
+        "2025-09-04T10:34:16Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01259/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        225.311,
+        129.953,
+        0.0,
+        "2025-09-04T10:34:18Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01261/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "190.428,198.010,188.413,203.316": {
+    "rect": [
+      3592,
+      8,
+      208,
+      208
+    ],
+    "height": 6.646581649780273,
+    "camera": [
+      201.614,
+      204.91,
+      0.0,
+      "2025-10-01T13:27:22Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00105/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        201.614,
+        204.91,
+        0.0,
+        "2025-10-01T13:27:22Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00105/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        200.068,
+        209.663,
+        0.0,
+        "2025-10-01T13:27:20Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00104/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        203.12,
+        200.142,
+        0.0,
+        "2025-10-01T13:27:23Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00106/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "250.000,3.262,246.007,0.611": {
+    "rect": [
+      3816,
+      8,
+      208,
+      208
+    ],
+    "height": 4.66534194946289,
+    "camera": [
+      234.118,
+      10.289,
+      0.0,
+      "2025-10-01T13:09:01Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00075/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        234.118,
+        10.289,
+        0.0,
+        "2025-10-01T13:09:01Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00075/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        236.833,
+        6.098,
+        0.0,
+        "2025-10-01T13:09:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00074/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "246.007,0.611,249.588,-4.960": {
+    "rect": [
+      2248,
+      232,
+      208,
+      208
+    ],
+    "height": 4.66534194946289,
+    "camera": [
+      245.049,
+      -6.463,
+      0.0,
+      "2025-10-01T13:08:58Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00071/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        245.049,
+        -6.463,
+        0.0,
+        "2025-10-01T13:08:58Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00071/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        242.262,
+        -2.307,
+        0.0,
+        "2025-10-01T13:08:58Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00072/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "52.227,120.670,58.957,129.561": {
+    "rect": [
+      2472,
+      232,
+      208,
+      208
+    ],
+    "height": 5.347650527954102,
+    "camera": [
+      69.567,
+      115.58,
+      0.0,
+      "2025-10-01T13:13:18Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00231/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        69.567,
+        115.58,
+        0.0,
+        "2025-10-01T13:13:18Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00231/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        73.623,
+        118.476,
+        0.0,
+        "2025-10-01T13:13:20Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00232/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "131.544,137.967,134.633,134.709": {
+    "rect": [
+      2696,
+      232,
+      208,
+      208
+    ],
+    "height": 6.112069225311279,
+    "camera": [
+      129.591,
+      130.768,
+      0.0,
+      "2025-10-01T13:09:25Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00107/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        129.591,
+        130.768,
+        0.0,
+        "2025-10-01T13:09:25Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00107/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        133.063,
+        127.169,
+        0.0,
+        "2025-10-01T13:09:24Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00106/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "123.549,211.252,122.425,214.152": {
+    "rect": [
+      2920,
+      232,
+      208,
+      208
+    ],
+    "height": 5.0633138656616214,
+    "camera": [
+      130.905,
+      216.67,
+      0.0,
+      "2025-10-01T13:28:08Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00138/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        130.905,
+        216.67,
+        0.0,
+        "2025-10-01T13:28:08Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00138/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        129.134,
+        221.356,
+        0.0,
+        "2025-10-01T13:28:08Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00139/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "249.148,118.520,249.810,115.534": {
+    "rect": [
+      3144,
+      232,
+      208,
+      208
+    ],
+    "height": 3.793830156326294,
+    "camera": [
+      235.123,
+      112.999,
+      0.0,
+      "2025-09-04T10:34:24Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01265/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        235.123,
+        112.999,
+        0.0,
+        "2025-09-04T10:34:24Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01265/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        231.366,
+        116.332,
+        0.0,
+        "2025-09-04T10:34:22Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01264/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        228.824,
+        120.623,
+        0.0,
+        "2025-09-04T10:34:20Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01263/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "10.163,55.904,5.978,58.996": {
+    "rect": [
+      3368,
+      232,
+      208,
+      208
+    ],
+    "height": 1.9152662754058838,
+    "camera": [
+      25.801,
+      70.467,
+      0.0,
+      "2025-10-01T13:14:36Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00268/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        23.685,
+        63.267,
+        0.0,
+        "2025-10-01T13:13:01Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00217/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        29.34,
+        74.014,
+        0.0,
+        "2025-10-01T13:14:34Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00267/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "120.387,149.617,127.162,142.613": {
+    "rect": [
+      3592,
+      232,
+      208,
+      208
+    ],
+    "height": 7.242001914978028,
+    "camera": [
+      119.092,
+      141.472,
+      0.0,
+      "2025-10-01T13:09:28Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00110/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        114.437,
+        143.353,
+        0.0,
+        "2025-10-01T13:09:29Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00111/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        109.563,
+        142.237,
+        0.0,
+        "2025-10-01T13:09:30Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00112/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        119.092,
+        141.472,
+        0.0,
+        "2025-10-01T13:09:28Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00110/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "143.610,158.912,137.224,165.514": {
+    "rect": [
+      3816,
+      232,
+      208,
+      208
+    ],
+    "height": 7.242001914978028,
+    "camera": [
+      153.468,
+      178.625,
+      0.0,
+      "2025-10-01T13:27:59Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00129/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        153.468,
+        178.625,
+        0.0,
+        "2025-10-01T13:27:59Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00129/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        157.146,
+        175.238,
+        0.0,
+        "2025-10-01T13:27:58Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00128/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        149.801,
+        182.008,
+        0.0,
+        "2025-10-01T13:28:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00130/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "232.025,98.256,228.401,104.131": {
+    "rect": [
+      2248,
+      456,
+      208,
+      208
+    ],
+    "height": 2.512578010559082,
+    "camera": [
+      239.467,
+      110.493,
+      0.0,
+      "2025-09-04T10:34:25Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01266/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        244.138,
+        108.725,
+        0.0,
+        "2025-09-04T10:34:26Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01267/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        248.991,
+        107.464,
+        0.0,
+        "2025-09-04T10:34:27Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01268/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        239.467,
+        110.493,
+        0.0,
+        "2025-09-04T10:34:25Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-09-04_10-15-58_01266/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "20.181,214.257,22.593,212.612": {
+    "rect": [
+      2472,
+      456,
+      208,
+      208
+    ],
+    "height": 7.038563442230225,
+    "camera": [
+      19.713,
+      206.757,
+      0.0,
+      "2025-10-01T13:18:47Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00048/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        19.713,
+        206.757,
+        0.0,
+        "2025-10-01T13:18:47Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00048/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        14.523,
+        197.47,
+        0.0,
+        "2025-10-01T13:17:57Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00001/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "23.063,213.017,25.376,211.440": {
+    "rect": [
+      2696,
+      456,
+      208,
+      208
+    ],
+    "height": 7.038563442230225,
+    "camera": [
+      19.713,
+      206.757,
+      0.0,
+      "2025-10-01T13:18:47Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00048/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        14.523,
+        197.47,
+        0.0,
+        "2025-10-01T13:17:57Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00001/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        11.059,
+        193.939,
+        0.0,
+        "2025-10-01T13:18:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00002/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        19.713,
+        206.757,
+        0.0,
+        "2025-10-01T13:18:47Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00048/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "192.094,157.666,202.118,160.770": {
+    "rect": [
+      2920,
+      456,
+      208,
+      208
+    ],
+    "height": 6.324239063262939,
+    "camera": [
+      198.394,
+      152.977,
+      0.0,
+      "2025-10-01T13:27:44Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00118/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        198.394,
+        152.977,
+        0.0,
+        "2025-10-01T13:27:44Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00118/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        193.446,
+        152.212,
+        0.0,
+        "2025-10-01T13:27:46Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00119/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        203.321,
+        153.888,
+        0.0,
+        "2025-10-01T13:27:43Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00117/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "124.764,248.234,127.098,242.162": {
+    "rect": [
+      3144,
+      456,
+      208,
+      208
+    ],
+    "height": 5.6006317138671875,
+    "camera": [
+      117.078,
+      243.209,
+      0.0,
+      "2025-10-01T13:28:14Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00144/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        117.078,
+        243.209,
+        0.0,
+        "2025-10-01T13:28:14Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00144/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        119.512,
+        238.841,
+        0.0,
+        "2025-10-01T13:28:13Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00143/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        114.764,
+        247.633,
+        0.0,
+        "2025-10-01T13:28:15Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00145/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "131.717,243.900,132.818,241.061": {
+    "rect": [
+      3368,
+      456,
+      208,
+      208
+    ],
+    "height": 5.6006317138671875,
+    "camera": [
+      119.512,
+      238.841,
+      0.0,
+      "2025-10-01T13:28:13Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00143/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        119.512,
+        238.841,
+        0.0,
+        "2025-10-01T13:28:13Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00143/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        122.168,
+        234.605,
+        0.0,
+        "2025-10-01T13:28:12Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00142/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "161.708,160.541,158.753,163.682": {
+    "rect": [
+      3592,
+      456,
+      208,
+      208
+    ],
+    "height": 2.6553277015686034,
+    "camera": [
+      164.396,
+      168.354,
+      0.0,
+      "2025-10-01T13:27:56Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00126/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        164.396,
+        168.354,
+        0.0,
+        "2025-10-01T13:27:56Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00126/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        167.977,
+        164.843,
+        0.0,
+        "2025-10-01T13:27:54Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00125/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "113.257,161.081,117.438,157.260": {
+    "rect": [
+      3816,
+      456,
+      208,
+      208
+    ],
+    "height": 2.3145322799682617,
+    "camera": [
+      106.108,
+      148.902,
+      0.0,
+      "2025-10-01T13:19:03Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00069/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        103.974,
+        153.415,
+        0.0,
+        "2025-10-01T13:19:01Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00068/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        109.563,
+        142.237,
+        0.0,
+        "2025-10-01T13:09:30Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00112/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "87.358,176.290,92.392,172.832": {
+    "rect": [
+      2248,
+      680,
+      208,
+      208
+    ],
+    "height": 6.475119590759277,
+    "camera": [
+      84.414,
+      168.9,
+      0.0,
+      "2025-10-01T13:18:57Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00063/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        84.414,
+        168.9,
+        0.0,
+        "2025-10-01T13:18:57Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00063/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        80.324,
+        171.765,
+        0.0,
+        "2025-10-01T13:18:56Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00062/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "183.497,160.753,185.073,155.264": {
+    "rect": [
+      2472,
+      680,
+      208,
+      208
+    ],
+    "height": 2.3718106746673584,
+    "camera": [
+      175.238,
+      157.952,
+      0.0,
+      "2025-10-01T13:27:52Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00123/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        175.238,
+        157.952,
+        0.0,
+        "2025-10-01T13:27:52Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00123/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        179.044,
+        154.716,
+        0.0,
+        "2025-10-01T13:27:50Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00122/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        171.565,
+        161.355,
+        0.0,
+        "2025-10-01T13:27:53Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00124/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "-1.484,11.763,-3.785,13.477": {
+    "rect": [
+      2696,
+      680,
+      208,
+      208
+    ],
+    "height": 8.556472778320312,
+    "camera": [
+      5.495,
+      29.581,
+      0.0,
+      "2025-10-01T13:11:09Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00175/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        5.495,
+        29.581,
+        0.0,
+        "2025-10-01T13:11:09Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00175/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        0.791,
+        27.972,
+        0.0,
+        "2025-10-01T13:11:10Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00176/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        9.862,
+        32.105,
+        0.0,
+        "2025-10-01T13:11:07Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00174/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "-4.624,12.356,-8.013,14.890": {
+    "rect": [
+      2920,
+      680,
+      208,
+      208
+    ],
+    "height": 8.556472778320312,
+    "camera": [
+      0.791,
+      27.972,
+      0.0,
+      "2025-10-01T13:11:10Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00176/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        0.791,
+        27.972,
+        0.0,
+        "2025-10-01T13:11:10Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00176/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        5.495,
+        29.581,
+        0.0,
+        "2025-10-01T13:11:09Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00175/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        -3.898,
+        26.236,
+        0.0,
+        "2025-10-01T13:11:11Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00177/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "-7.408,3.662,-1.484,11.763": {
+    "rect": [
+      3144,
+      680,
+      208,
+      208
+    ],
+    "height": 8.556472778320312,
+    "camera": [
+      2.911,
+      4.688,
+      0.0,
+      "2025-10-01T13:10:03Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00147/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        2.911,
+        4.688,
+        0.0,
+        "2025-10-01T13:10:03Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00147/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        5.941,
+        8.661,
+        0.0,
+        "2025-10-01T13:10:01Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00146/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "27.098,209.071,30.888,206.631": {
+    "rect": [
+      3368,
+      680,
+      208,
+      208
+    ],
+    "height": 7.766498565673828,
+    "camera": [
+      24.032,
+      204.211,
+      0.0,
+      "2025-10-01T13:18:47Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00049/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        24.032,
+        204.211,
+        0.0,
+        "2025-10-01T13:18:47Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00049/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        28.374,
+        201.704,
+        0.0,
+        "2025-10-01T13:18:48Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00050/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        14.523,
+        197.47,
+        0.0,
+        "2025-10-01T13:17:57Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00001/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "31.438,207.480,36.067,204.500": {
+    "rect": [
+      3592,
+      680,
+      208,
+      208
+    ],
+    "height": 7.766498565673828,
+    "camera": [
+      28.374,
+      201.704,
+      0.0,
+      "2025-10-01T13:18:48Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00050/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        28.374,
+        201.704,
+        0.0,
+        "2025-10-01T13:18:48Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00050/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        32.716,
+        199.217,
+        0.0,
+        "2025-10-01T13:18:49Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00051/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "188.413,203.316,186.398,208.621": {
+    "rect": [
+      3816,
+      680,
+      208,
+      208
+    ],
+    "height": 6.712741851806641,
+    "camera": [
+      200.068,
+      209.663,
+      0.0,
+      "2025-10-01T13:27:20Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00104/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        200.068,
+        209.663,
+        0.0,
+        "2025-10-01T13:27:20Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00104/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        198.496,
+        214.412,
+        0.0,
+        "2025-10-01T13:27:19Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00103/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        201.614,
+        204.91,
+        0.0,
+        "2025-10-01T13:27:22Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00105/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "3.911,89.568,-0.751,93.055": {
+    "rect": [
+      2248,
+      904,
+      208,
+      208
+    ],
+    "height": 4.038881301879883,
+    "camera": [
+      6.613,
+      97.113,
+      0.0,
+      "2025-10-01T13:14:00Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00253/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        6.613,
+        97.113,
+        0.0,
+        "2025-10-01T13:14:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00253/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        10.579,
+        94.073,
+        0.0,
+        "2025-10-01T13:14:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00252/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        2.597,
+        100.092,
+        0.0,
+        "2025-10-01T13:14:02Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00254/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "100.827,166.730,105.631,162.978": {
+    "rect": [
+      2472,
+      904,
+      208,
+      208
+    ],
+    "height": 6.339879989624023,
+    "camera": [
+      96.547,
+      160.077,
+      0.0,
+      "2025-10-01T13:18:59Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00066/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        96.547,
+        160.077,
+        0.0,
+        "2025-10-01T13:18:59Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00066/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        100.486,
+        156.992,
+        0.0,
+        "2025-10-01T13:19:00Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00067/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        103.974,
+        153.415,
+        0.0,
+        "2025-10-01T13:19:01Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00068/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "54.848,191.440,62.727,187.061": {
+    "rect": [
+      2696,
+      904,
+      208,
+      208
+    ],
+    "height": 5.795357704162598,
+    "camera": [
+      58.926,
+      184.705,
+      0.0,
+      "2025-10-01T13:18:53Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00057/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        58.926,
+        184.705,
+        0.0,
+        "2025-10-01T13:18:53Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00057/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        54.554,
+        187.1,
+        0.0,
+        "2025-10-01T13:18:52Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00056/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "-0.583,119.200,1.916,117.322": {
+    "rect": [
+      2920,
+      904,
+      208,
+      208
+    ],
+    "height": 4.054783630371093,
+    "camera": [
+      -5.415,
+      106.075,
+      0.0,
+      "2025-10-01T13:14:05Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00256/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        -5.415,
+        106.075,
+        0.0,
+        "2025-10-01T13:14:05Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00256/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        -1.41,
+        103.088,
+        0.0,
+        "2025-10-01T13:14:03Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00255/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "80.378,188.030,88.707,182.490": {
+    "rect": [
+      3144,
+      904,
+      208,
+      208
+    ],
+    "height": 5.165172958374024,
+    "camera": [
+      76.177,
+      174.548,
+      0.0,
+      "2025-10-01T13:18:55Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00061/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        76.177,
+        174.548,
+        0.0,
+        "2025-10-01T13:18:55Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00061/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        80.324,
+        171.765,
+        0.0,
+        "2025-10-01T13:18:56Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00062/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        71.953,
+        177.179,
+        0.0,
+        "2025-10-01T13:18:55Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00060/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "78.178,136.690,85.648,131.010": {
+    "rect": [
+      3368,
+      904,
+      208,
+      208
+    ],
+    "height": 7.046843814849854,
+    "camera": [
+      76.79,
+      122.38,
+      0.0,
+      "2025-10-01T13:13:21Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00233/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        76.79,
+        122.38,
+        0.0,
+        "2025-10-01T13:13:21Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00233/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        73.623,
+        118.476,
+        0.0,
+        "2025-10-01T13:13:20Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00232/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        69.567,
+        115.58,
+        0.0,
+        "2025-10-01T13:13:18Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00231/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "44.550,29.081,41.320,31.621": {
+    "rect": [
+      3592,
+      904,
+      208,
+      208
+    ],
+    "height": 3.294397068023682,
+    "camera": [
+      45.198,
+      59.648,
+      0.0,
+      "2025-10-01T13:09:49Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00133/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        45.198,
+        59.648,
+        0.0,
+        "2025-10-01T13:09:49Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00133/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        42.407,
+        55.827,
+        0.0,
+        "2025-10-01T13:09:49Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00134/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "-17.116,239.765,-14.072,237.680": {
+    "rect": [
+      3816,
+      904,
+      208,
+      208
+    ],
+    "height": 7.60568380355835,
+    "camera": [
+      -18.374,
+      230.606,
+      0.0,
+      "2025-10-01T13:18:41Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00039/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        -18.374,
+        230.606,
+        0.0,
+        "2025-10-01T13:18:41Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00039/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        -30.938,
+        215.272,
+        0.0,
+        "2025-10-01T13:18:12Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-17-59_00012/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "97.098,105.596,94.397,107.505": {
+    "rect": [
+      2248,
+      1128,
+      208,
+      208
+    ],
+    "height": 2.6015167236328125,
+    "camera": [
+      99.053,
+      131.699,
+      0.0,
+      "2025-10-01T13:09:33Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00115/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        99.053,
+        131.699,
+        0.0,
+        "2025-10-01T13:09:33Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00115/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        95.973,
+        127.769,
+        0.0,
+        "2025-10-01T13:09:34Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00116/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "179.960,160.968,183.104,161.902": {
+    "rect": [
+      2472,
+      1128,
+      208,
+      208
+    ],
+    "height": 3.8411033153533936,
+    "camera": [
+      183.514,
+      152.497,
+      0.0,
+      "2025-10-01T13:27:49Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00121/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        183.514,
+        152.497,
+        0.0,
+        "2025-10-01T13:27:49Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00121/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        179.044,
+        154.716,
+        0.0,
+        "2025-10-01T13:27:50Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00122/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "195.928,181.121,194.283,186.536": {
+    "rect": [
+      2696,
+      1128,
+      208,
+      208
+    ],
+    "height": 6.685765266418457,
+    "camera": [
+      208.039,
+      185.979,
+      0.0,
+      "2025-10-01T13:27:27Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00109/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        208.039,
+        185.979,
+        0.0,
+        "2025-10-01T13:27:27Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00109/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        206.206,
+        190.637,
+        0.0,
+        "2025-10-01T13:27:26Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00108/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        209.447,
+        181.183,
+        0.0,
+        "2025-10-01T13:27:29Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-24-55_00110/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "137.748,131.421,140.838,128.160": {
+    "rect": [
+      2920,
+      1128,
+      208,
+      208
+    ],
+    "height": 8.620621490478516,
+    "camera": [
+      133.063,
+      127.169,
+      0.0,
+      "2025-10-01T13:09:24Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00106/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        133.063,
+        127.169,
+        0.0,
+        "2025-10-01T13:09:24Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00106/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        136.551,
+        123.582,
+        0.0,
+        "2025-10-01T13:09:23Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00105/equirectangular/panorama_4000.jpg"
+      ]
+    ]
+  },
+  "140.517,125.631,143.978,121.941": {
+    "rect": [
+      3144,
+      1128,
+      208,
+      208
+    ],
+    "height": 3.871086597442627,
+    "camera": [
+      140.085,
+      120.05,
+      0.0,
+      "2025-10-01T13:09:23Z",
+      "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00104/equirectangular/panorama_4000.jpg"
+    ],
+    "sources": [
+      [
+        140.085,
+        120.05,
+        0.0,
+        "2025-10-01T13:09:23Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00104/equirectangular/panorama_4000.jpg"
+      ],
+      [
+        136.551,
+        123.582,
+        0.0,
+        "2025-10-01T13:09:23Z",
+        "https://t1.data.amsterdam.nl/panorama/2025/360geo/recording_2025-10-01_13-07-46_00105/equirectangular/panorama_4000.jpg"
+      ]
+    ]
   }
 }
