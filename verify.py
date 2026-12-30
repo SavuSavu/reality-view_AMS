@@ -97,3 +97,19 @@ area = sum(
     if k in ["Road", "Walk", "Grass", "Water", "Ground"]
 )
 assert abs(area - 4 * half**2) < 0.01, area
+if "Crown" in scene.geometry:
+    crown = scene.geometry["Crown"]
+    assert crown.visual.material.alphaMode == "MASK"
+    assert len(crown.faces) == 6 * len(
+        json.load(open("tile.json"))["vegetatieobject_punt"]
+    )
+if "Water" in scene.geometry and "water_level" in json.load(open("site.json")):
+    water = scene.geometry["Water"]
+    level = (
+        json.load(open("site.json"))["water_level"]
+        - json.load(open("survey.json"))["datum"]
+    )
+    edges, count = np.unique(water.edges_sorted, axis=0, return_counts=True)
+    inside = np.ones(len(water.vertices), bool)
+    inside[edges[count == 1].ravel()] = False
+    assert np.allclose(water.vertices[inside, 1], level)

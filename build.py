@@ -10,6 +10,7 @@ from shapely.ops import unary_union
 import shapely
 from elevation import Field
 from surfaces import partition
+from finishes import finishes
 
 D = json.load(open("tile.json"))
 S = D["size"]
@@ -178,6 +179,7 @@ if __name__ == "__main__":
         metallicFactor=0,
         doubleSided=True,
     )
+    mat.update(finishes())
     for name, region, v, f in partition(D, site, field):
         if name == "Road":
             Path("roads.geojson").write_text(json.dumps(region.__geo_interface__))
@@ -189,7 +191,8 @@ if __name__ == "__main__":
                 roughnessFactor=1,
                 metallicFactor=0,
             )
-        mesh(name, v, f, v[:, :2] / 4 if name == "Grass" else v[:, :2] / S + 0.5)
+        scale = {"Water": 14, "Road": 4, "Walk": 2.8, "Grass": 4}.get(name, S)
+        mesh(name, v, f, v[:, :2] / scale + 0.5)
         if name == "Walk":
             for poly in parts(region):
                 for ring in [poly.exterior, *poly.interiors]:
@@ -280,24 +283,18 @@ if __name__ == "__main__":
                 elif hero:
                     quad("Brick", vertices, max(1, round(length / 9)))
                 else:
-                    quad(
-                        "Details",
-                        vertices,
-                        color=random.Random(str(p.centroid)).choice(
-                            [
-                                [151, 92, 68, 255],
-                                [139, 83, 60, 255],
-                                [176, 154, 124, 255],
-                                [186, 174, 156, 255],
-                            ]
-                        ),
-                    )
+                    quad("Masonry", vertices, length / 2, (h - base) / 2)
                 if pitched:
+                    axis = (np.array(b) - a) / length
+                    along = (np.array([cx, cy]) - a) @ axis
+                    across = math.sqrt(
+                        max(0, math.dist(a, (cx, cy)) ** 2 - along**2) + rise**2
+                    )
                     mesh(
-                        "Details",
+                        "Roof",
                         [(*a, h), (*b, h), (cx, cy, h + rise)],
                         [[0, 1, 2]],
-                        color=[170, 79, 44, 255],
+                        np.array([[0, 0], [length, 0], [along, across]]) / 2,
                     )
             if not pitched:
                 mat["FlatRoof"] = mat["Ground"]
@@ -306,17 +303,20 @@ if __name__ == "__main__":
         x, y = g["coordinates"]
         h = random.uniform(6, 10)
         pole(x, y, h, 0.23, [76, 63, 46, 255])
-        for i in range(7):
-            a = i * 2.4
-            r = 2 if i else 0
-            ball(
-                x + r * math.cos(a),
-                y + r * math.sin(a),
-                h + random.uniform(-1, 2),
-                [2.3, 2.3, 3.2],
-                random.choice(
-                    [[66, 102, 44, 255], [86, 122, 53, 255], [48, 86, 40, 255]]
-                ),
+        z = field.at(x, y) + h
+        size = random.uniform(3.9, 5.4)
+        yaw = random.random() * math.pi
+        for i in range(3):
+            a = yaw + i * math.pi / 3
+            dx, dy = size * math.cos(a), size * math.sin(a)
+            quad(
+                "Crown",
+                [
+                    (x - dx, y - dy, z - size),
+                    (x + dx, y + dy, z - size),
+                    (x + dx, y + dy, z + size),
+                    (x - dx, y - dy, z + size),
+                ],
             )
     for _, g in D["paal"]:
         x, y = g["coordinates"]

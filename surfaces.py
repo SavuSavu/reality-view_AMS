@@ -65,4 +65,16 @@ def partition(d, site, field, step=5):
                 .reshape(-1, 2)
             )
             v, f = np.unique(xy, axis=0, return_inverse=True)
-            yield name, g, np.column_stack([v, field.sample(v)]), f.reshape(-1, 3)
+            heights = field.sample(v)
+            if name == "Water" and "water_level" in site:
+                # Preserve the shared shoreline; flatten only interior vertices.
+                faces = f.reshape(-1, 3)
+                edges = np.sort(
+                    np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]),
+                    axis=1,
+                )
+                unique, counts = np.unique(edges, axis=0, return_counts=True)
+                interior = np.ones(len(v), bool)
+                interior[unique[counts == 1].ravel()] = False
+                heights[interior] = site["water_level"] - field.datum
+            yield name, g, np.column_stack([v, heights]), f.reshape(-1, 3)
