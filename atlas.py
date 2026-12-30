@@ -83,7 +83,27 @@ def blend(crops):
     )
 
 
+def visible(crop):
+    # Require long straight edges at several heights. A roofline above a
+    # hedge, or matching foliage in two views, is insufficient evidence.
+    rgb = np.asarray(crop.resize((96, 96)), dtype=float)
+    r, g, b = rgb.transpose(2, 0, 1)
+    vegetation = (g > r * 1.02) & (g > b * 1.06) & (g > 25)
+    if vegetation.mean() > 0.15 or vegetation[48:].mean() > 0.24:
+        return False
+    dx = np.diff(rgb.mean(2), axis=1).reshape(6, 16, 95)
+    lines = (np.abs(dx.mean(1)) > 12) & ((np.abs(dx) > 9).sum(1) >= 10)
+    return (lines.sum(1) >= 2).sum() >= 3 and lines[3:].any()
+
+
 def quality(crops):
+    ids = [i for i, crop in enumerate(crops) if visible(crop)]
+    if len(ids) < 2:
+        return []
+    return [ids[i] for i in agreeing([crops[i] for i in ids])]
+
+
+def agreeing(crops):
     # Prefer repeatable architectural edges over vegetation and moving objects.
     stack = np.array([c.resize((96, 96)) for c in crops], dtype=float)
     red, green, blue = stack.transpose(3, 0, 1, 2)
@@ -165,6 +185,8 @@ def run():
         if not keep:
             continue
         crop = blend([crops[k] for k in keep])
+        if not visible(crop):
+            continue
         sources = [cs[k] for k in keep]
         x, y = slots.pop(0)
         atlas.paste(
@@ -174,7 +196,11 @@ def run():
             (x - 8, y - 8),
         )
         old[key(a, b)] = dict(
-            rect=[x, y, 208, 208], height=h, camera=sources[0], sources=sources, projectionReference=cs[0]
+            rect=[x, y, 208, 208],
+            height=h,
+            camera=sources[0],
+            sources=sources,
+            projectionReference=cs[0],
         )
     if len(old) == len(cfg["accepted"]):
         raise RuntimeError(

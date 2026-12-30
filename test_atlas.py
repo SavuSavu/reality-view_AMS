@@ -52,3 +52,13 @@ class AtlasTest(unittest.TestCase):
         ).convert("RGB")
         self.assertEqual(quality([leaf, leaf]), [])
         self.assertEqual(quality([wall, wall, leaf]), [0, 1])
+        hedge = wall.copy()
+        hedge.paste((50, 75, 35), (0, 32, 96, 96))
+        self.assertEqual(quality([hedge, hedge]), [])
+        self.assertEqual(quality([hedge, wall]), [])
+        self.assertEqual(quality([hedge, wall, wall]), [1, 2])
+
+    def test_obscured_walls_use_masonry(self):
+        records = json.loads(Path("facades.json").read_bytes())
+        for tag in ("10.163,55.904,5.978,58.996", "-1.484,11.763,-3.785,13.477"):
+            self.assertNotIn(tag, records)
